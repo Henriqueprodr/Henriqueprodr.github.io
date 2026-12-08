@@ -10,8 +10,8 @@ export default async function AppsGrid() {
       <div className="mx-auto max-w-landing px-5 py-24 sm:px-8 sm:py-32">
         <SectionHeader
           id="apps-title"
-          title="Open-source macOS tools"
-          lede="Native utilities I design, build and give away. Every one is free, open-source and built on Apple's own frameworks."
+          title="Open-source macOS apps"
+          lede="Things I built for my own Mac and then open-sourced. All free, all native."
         />
         <ul className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2">
           {APPS.map((app) => (
