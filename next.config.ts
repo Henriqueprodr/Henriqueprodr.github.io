@@ -6,6 +6,9 @@ import type { NextConfig } from "next";
 // GitHub helpers for build-time ones.
 const isPages = process.env.GITHUB_PAGES === "true";
 
+// Pin the workspace root (a stray lockfile lives in the home directory).
+const root = process.cwd();
+
 const cssRule = {
   "*.css": {
     loaders: ["@tailwindcss/turbopack"],
@@ -19,6 +22,7 @@ const nextConfig: NextConfig = isPages
       trailingSlash: true,
       images: { unoptimized: true },
       turbopack: {
+        root,
         rules: cssRule,
         resolveAlias: {
           "@/lib/github": "./src/lib/github.static.ts",
@@ -28,7 +32,7 @@ const nextConfig: NextConfig = isPages
   : {
       cacheComponents: true,
       partialPrefetching: true,
-      turbopack: { rules: cssRule },
+      turbopack: { root, rules: cssRule },
     };
 
 export default nextConfig;
