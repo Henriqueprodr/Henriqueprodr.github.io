@@ -42,9 +42,7 @@ export function DownloadModule({ app, meta }: { app: AppSpec; meta: RepoMeta }) 
       </p>
 
       <p className="mt-8 max-w-[440px] text-[15px] text-text-muted">
-        I build useful macOS tools and give them away open-source.
-        <br />
-        A star on GitHub goes a long way.
+        It&apos;s free and open source. If it&apos;s useful to you, a star on GitHub helps a lot.
       </p>
       <div className="mt-5">
         <StarPill href={meta.repoUrl} stars={meta.stars} />

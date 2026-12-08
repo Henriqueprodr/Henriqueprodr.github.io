@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { APPS, APP_COUNT, appIndex, getApp } from "@/data/apps";
+import { APPS, getApp } from "@/data/apps";
 import { getRepoMeta } from "@/lib/github";
 import { CategoryPill } from "@/components/CategoryPill";
 import { Capabilities } from "@/components/app/Capabilities";
@@ -36,17 +36,14 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
   return (
     <main id="main" className="pt-16">
       <div className="mx-auto max-w-editorial px-5 pt-10 sm:px-8 sm:pt-14">
-        <nav aria-label="Breadcrumb" className="flex items-center justify-between gap-4">
+        <nav aria-label="Breadcrumb">
           <Link
             href="/#apps"
             className="group inline-flex items-center gap-1.5 rounded-sm text-[14px] text-text-secondary transition-colors hover:text-accent-amber"
           >
             <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" />
-            All Apps
+            All apps
           </Link>
-          <span className="font-mono text-[13px] tracking-[0.12em] text-text-muted">
-            TOOL {appIndex(slug)} / {String(APP_COUNT).padStart(2, "0")}
-          </span>
         </nav>
 
         <header className="mt-12 flex flex-col items-center text-center">

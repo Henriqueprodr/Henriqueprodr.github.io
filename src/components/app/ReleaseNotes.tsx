@@ -9,7 +9,7 @@ export function ReleaseNotes({ meta }: { meta: RepoMeta }) {
   return (
     <section aria-labelledby="notes-title">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="notes-title" className="font-mono text-[13px] font-medium tracking-[0.12em] text-text-muted uppercase">
+        <h2 id="notes-title" className="text-[22px] text-text-primary">
           Latest release
         </h2>
         <p className="font-mono text-[13px] text-text-muted">

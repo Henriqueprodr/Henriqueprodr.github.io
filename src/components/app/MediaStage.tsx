@@ -22,7 +22,7 @@ function findMedia(slug: string): { kind: "video" | "image"; src: string } | nul
 export function MediaStage({ app }: { app: AppSpec }) {
   const media = findMedia(app.slug);
   return (
-    <WindowChrome title={`${app.name} — preview`}>
+    <WindowChrome title={app.name}>
       {media?.kind === "video" ? (
         <video
           src={media.src}
@@ -48,16 +48,15 @@ export function AppIcon({ app }: { app: AppSpec }) {
   if (fs.existsSync(png)) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={`/media/${app.slug}-icon.png`} alt="" width={48} height={48} className="size-12 rounded-[11px]" />
+      <img src={`/media/${app.slug}-icon.png`} alt="" width={48} height={48} className="size-12" />
     );
   }
   return (
     <span
       aria-hidden
-      className="relative flex size-12 shrink-0 items-center justify-center rounded-[11px] border border-border-strong bg-elevated font-display text-[18px] text-text-primary specular"
+      className="flex size-12 shrink-0 items-center justify-center rounded-card border border-border-strong bg-elevated font-display text-[18px] text-text-primary specular"
     >
       {app.monogram}
-      <span className="absolute top-1.5 right-1.5 size-1 rounded-full bg-accent-amber" />
     </span>
   );
 }

@@ -10,7 +10,7 @@ export function Specs({ app, meta }: { app: AppSpec; meta: RepoMeta }) {
     { k: "License", v: app.license },
     { k: "Distribution", v: app.distribution },
     {
-      k: "Source Code",
+      k: "Source code",
       v: (
         <a
           href={meta.repoUrl}
@@ -26,32 +26,30 @@ export function Specs({ app, meta }: { app: AppSpec; meta: RepoMeta }) {
 
   return (
     <section aria-labelledby="specs-title">
-      <h2 id="specs-title" className="font-mono text-[13px] font-medium tracking-[0.12em] text-text-muted uppercase">
-        Technical specs
+      <h2 id="specs-title" className="text-[22px] text-text-primary">
+        Specs
       </h2>
       <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-border-subtle bg-border-subtle sm:grid-cols-5">
         {rows.map((r) => (
           <div key={r.k} className="bg-surface px-4 py-4 last:col-span-2 sm:last:col-span-1">
-            <dt className="font-mono text-[13px] text-text-muted">{r.k}</dt>
+            <dt className="text-[13px] text-text-muted">{r.k}</dt>
             <dd className="mt-1 text-[14px] break-words text-text-primary">{r.v}</dd>
           </div>
         ))}
       </dl>
       {app.notarized ? (
-        <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[13px] text-accent-bio">
+        <p className="mt-3 inline-flex items-center gap-1.5 text-[14px] text-accent-bio">
           <BadgeCheck aria-hidden className="size-4" /> Notarized by Apple
         </p>
       ) : null}
 
       <div className="mt-6 rounded-card border border-border-subtle bg-inset p-6 specular">
-        <p className="font-mono text-[13px] tracking-[0.12em] text-accent-doppler uppercase">Under the hood</p>
-        <p className="mt-3 text-[15px] text-text-primary">{app.underTheHood.summary}</p>
+        <h3 className="text-[17px] text-text-primary">Under the hood</h3>
+        <p className="mt-2 text-[15px] text-text-secondary">{app.underTheHood.summary}</p>
         <ul className="mt-4 flex flex-col gap-2">
           {app.underTheHood.points.map((p) => (
-            <li key={p} className="flex gap-3 font-mono text-[13px] leading-relaxed text-text-secondary">
-              <span aria-hidden className="text-text-muted">
-                →
-              </span>
+            <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-text-secondary">
+              <span aria-hidden className="mt-[0.7em] size-1 shrink-0 rounded-full bg-text-muted" />
               <span>{p}</span>
             </li>
           ))}

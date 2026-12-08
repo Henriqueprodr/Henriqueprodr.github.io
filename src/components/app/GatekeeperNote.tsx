@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, ShieldAlert } from "lucide-react";
 
-const code = "rounded-[4px] bg-inset px-1.5 py-0.5 font-mono text-[13px] text-text-primary";
+const code = "rounded-control bg-inset px-1.5 py-0.5 font-mono text-[13px] text-text-primary";
 
 export function GatekeeperNote({ name, homebrew }: { name: string; homebrew: string }) {
   const [open, setOpen] = useState(false);
@@ -21,7 +21,7 @@ export function GatekeeperNote({ name, homebrew }: { name: string; homebrew: str
       >
         <span className="flex items-center gap-3">
           <ShieldAlert aria-hidden className="size-4 shrink-0 text-accent-amber" />
-          <span className="text-[15px] font-medium text-text-primary">macOS first-launch / Gatekeeper note</span>
+          <span className="text-[15px] font-medium text-text-primary">Opening it for the first time</span>
         </span>
         <ChevronDown
           aria-hidden

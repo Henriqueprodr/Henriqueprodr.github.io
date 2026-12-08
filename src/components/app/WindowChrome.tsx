@@ -8,7 +8,7 @@ export function WindowChrome({ title, children }: { title: string; children: Rea
         <span aria-hidden className="size-2.5 rounded-full border border-border-strong bg-elevated" />
         <span aria-hidden className="size-2.5 rounded-full border border-border-strong bg-elevated" />
         <span aria-hidden className="size-2.5 rounded-full border border-border-strong bg-elevated" />
-        <figcaption className="ml-3 truncate font-mono text-[13px] text-text-muted">{title}</figcaption>
+        <figcaption className="ml-3 truncate text-[13px] text-text-muted">{title}</figcaption>
       </div>
       <div className="relative aspect-[16/10] w-full overflow-hidden">{children}</div>
     </figure>
