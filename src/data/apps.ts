@@ -46,23 +46,23 @@ const owner = GITHUB_USERNAME;
 
 export const APPS: AppSpec[] = [
   {
-    slug: "betterdocky",
+    slug: "betterdock",
     status: "in-development",
-    name: "BetterDocky",
+    name: "BetterDock",
     monogram: "Bd",
-    repo: { owner, name: "BetterDocky" },
+    repo: { owner, name: "BetterDock" },
     category: "Dock & Launcher",
     tone: "doppler",
     tagline: "A faster Mac dock with widgets built in.",
     description:
-      "BetterDocky replaces the macOS Dock with one that shows your calendar, reminders, weather and what's playing right in the bar. Hover an app to see its windows, open a launcher from anywhere, and script the whole thing with AppleScript.",
+      "BetterDock replaces the macOS Dock with one that shows your calendar, reminders, weather and what's playing right in the bar. Hover an app to see its windows, open a launcher from anywhere, and script the whole thing with AppleScript.",
     valueProp: "A replacement dock with live widgets, window previews and a quick launcher.",
     arch: "Universal",
     minMacOS: "macOS 14+",
     license: "MIT",
     distribution: "GitHub Releases · Homebrew",
     notarized: false,
-    homebrew: "brew install --cask henriqueprodr/tap/betterdocky",
+    homebrew: "brew install --cask henriqueprodr/tap/betterdock",
     capabilities: [
       { title: "Widgets in the dock", body: "Calendar, Reminders, Weather and Now Playing sit in the dock and update on their own." },
       { title: "Smart Stacks", body: "Stacks reorder themselves based on the time of day and what you've used recently." },

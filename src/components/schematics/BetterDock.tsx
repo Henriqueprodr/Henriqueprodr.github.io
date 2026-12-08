@@ -2,9 +2,9 @@ import { Bar, C, Frame, Label, Panel } from "./primitives";
 
 const ICONS = [C.doppler, C.amber, C.ice, C.disk, C.cream, C.doppler, C.bio];
 
-export function BetterDockySchematic() {
+export function BetterDockSchematic() {
   return (
-    <Frame label="BetterDocky schematic: a dock with live widgets, a window preview and a launcher">
+    <Frame label="BetterDock schematic: a dock with live widgets, a window preview and a launcher">
       {/* launcher */}
       <Panel x={480} y={110} w={640} h={86} r={43} fill={C.elevated} />
       <circle cx={532} cy={153} r={14} fill="none" stroke={C.muted} strokeWidth="4" />
