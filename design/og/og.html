@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- 1200×630 link-preview banner. Rendered to src/app/opengraph-image.png by render.py. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Space+Grotesk:wght@500;600&display=block"
+      rel="stylesheet"
+    />
+    <script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #06070b;
+      }
+      /* The set sits on the right half, raised so its spike runs above the copy. */
+      .art {
+        position: absolute;
+        left: 900px;
+        top: 39%;
+        /* Explicit size: the player caps its canvas at max-width 100%, which would squeeze it. */
+        width: 1013px;
+        height: 721px;
+        transform: translate(-50%, -50%);
+      }
+      ascii-art {
+        display: block;
+      }
+      /* Same idea as the hero veil: darken behind the copy, let the fractal glow elsewhere. */
+      .veil {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 58% 90% at 10% 82%, rgba(6, 7, 11, 0.94) 0%, rgba(6, 7, 11, 0.8) 40%, rgba(6, 7, 11, 0.2) 78%, rgba(6, 7, 11, 0) 100%),
+          linear-gradient(to bottom, rgba(6, 7, 11, 0.35) 0%, rgba(6, 7, 11, 0) 30%, rgba(6, 7, 11, 0) 70%, rgba(6, 7, 11, 0.7) 100%);
+      }
+      .copy {
+        position: absolute;
+        left: 72px;
+        bottom: 60px;
+        color: #f4efe6;
+      }
+      .line {
+        font: 400 24px/1.3 Geist, sans-serif;
+        color: #c1c7d8;
+        letter-spacing: 0.005em;
+      }
+      .line .dot {
+        color: #8c94ac;
+        margin: 0 12px;
+      }
+      h1 {
+        margin: 18px 0 0;
+        font: 600 92px/0.98 "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .domain {
+        margin-top: 26px;
+        font: 500 22px/1 Geist, sans-serif;
+        color: #ffbe5a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="art" id="art"></div>
+    <div class="veil"></div>
+    <div class="copy">
+      <div class="line">CS + Biology at Northeastern<span class="dot">·</span>Software Developer</div>
+      <h1>Henrique<br />Rodrigues</h1>
+      <div class="domain">henriquepr.com</div>
+    </div>
+    <script type="module">
+      // Create <ascii-art> only once it's defined so the player starts exactly once.
+      // 84×36 cells, each 0.602·size wide and size tall: 20 px spans 1012×720 around x=800.
+      await customElements.whenDefined("ascii-art");
+      const el = document.createElement("ascii-art");
+      el.setAttribute("piece", "mandelbrot-zoom");
+      el.setAttribute("look", "dots");
+      el.setAttribute("size", "20");
+      // Slow motion so render.py can land on an exact moment of the zoom.
+      el.setAttribute("speed", "0.1");
+      document.getElementById("art").append(el);
+      window.__artStart = performance.now();
+    </script>
+  </body>
+</html>
