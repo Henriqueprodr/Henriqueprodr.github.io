@@ -1,8 +1,8 @@
 import { Bar, C, Frame, Label, Panel } from "./primitives";
 
-export function OpenClickySchematic() {
+export function IrisSchematic() {
   return (
-    <Frame label="OpenClicky schematic: an assistant cursor pointing at a control with an on-screen plan">
+    <Frame label="Iris schematic: an assistant cursor pointing at a control with an on-screen plan">
       {/* app being helped */}
       <Panel x={110} y={90} w={980} h={820} fill={C.surface} />
       <rect x={110} y={90} width={980} height={70} rx={16} fill={C.elevated} />

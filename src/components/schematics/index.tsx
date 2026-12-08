@@ -1,15 +1,15 @@
 import type { ComponentType } from "react";
 import { BetterDockySchematic } from "./BetterDocky";
 import { CommonplaceSchematic } from "./Commonplace";
+import { IrisSchematic } from "./Iris";
 import { LivePaneSchematic } from "./LivePane";
 import { NudgeSchematic } from "./Nudge";
-import { OpenClickySchematic } from "./OpenClicky";
 import { OpenDeriveSchematic } from "./OpenDerive";
 
 const SCHEMATICS: Record<string, ComponentType> = {
   betterdocky: BetterDockySchematic,
   openderive: OpenDeriveSchematic,
-  openclicky: OpenClickySchematic,
+  iris: IrisSchematic,
   commonplace: CommonplaceSchematic,
   nudge: NudgeSchematic,
   livepane: LivePaneSchematic,
