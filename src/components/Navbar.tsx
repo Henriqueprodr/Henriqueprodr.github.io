@@ -42,7 +42,7 @@ export default function Navbar({ hasLogo = false }: { hasLogo?: boolean }) {
     <header
       data-intro-reveal
       className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${
-        solid ? "border-border-subtle bg-void/90" : "border-transparent bg-transparent"
+        solid ? "border-border-subtle bg-void/90" : "border-transparent bg-linear-to-b from-void/85 to-transparent"
       }`}
     >
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-landing items-center justify-between gap-6 px-5 sm:px-8">
