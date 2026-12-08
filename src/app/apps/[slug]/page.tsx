@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { APPS, getApp } from "@/data/apps";
+import { APPS, getApp, isInDevelopment } from "@/data/apps";
+import { InDevelopmentBadge } from "@/components/AppCard";
 import { getRepoMeta } from "@/lib/github";
 import { CategoryPill } from "@/components/CategoryPill";
 import { Capabilities } from "@/components/app/Capabilities";
@@ -32,6 +33,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
   const app = getApp(slug);
   if (!app) notFound();
   const meta = await getRepoMeta(slug);
+  const dev = isInDevelopment(app);
 
   return (
     <main id="main" className="pt-16">
@@ -59,7 +61,16 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
         </header>
 
         <div className="mt-12">
-          <DownloadModule app={app} meta={meta} />
+          {dev ? (
+            <section aria-label={`${app.name} availability`} className="flex flex-col items-center gap-3 text-center">
+              <InDevelopmentBadge />
+              <p className="text-[15px] text-text-secondary">
+                {app.name} isn&apos;t released yet. Downloads will appear here when it ships.
+              </p>
+            </section>
+          ) : (
+            <DownloadModule app={app} meta={meta} />
+          )}
         </div>
       </div>
 
@@ -70,8 +81,8 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
       <div className="mx-auto flex max-w-editorial flex-col gap-16 px-5 py-20 sm:px-8">
         <Capabilities items={app.capabilities} />
         <Specs app={app} meta={meta} />
-        {!app.notarized ? <GatekeeperNote name={app.name} homebrew={app.homebrew} /> : null}
-        <ReleaseNotes meta={meta} />
+        {!dev && !app.notarized ? <GatekeeperNote name={app.name} homebrew={app.homebrew} /> : null}
+        {!dev ? <ReleaseNotes meta={meta} /> : null}
         <p className="border-t border-border-subtle pt-6 text-[14px] text-text-muted">
           {app.name} is an independent, open-source project released under the {app.license} license. It is not
           affiliated with, sponsored or endorsed by Apple Inc. Mac and macOS are trademarks of Apple Inc.
