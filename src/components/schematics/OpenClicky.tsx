@@ -32,8 +32,8 @@ export function OpenClickySchematic() {
 
       {/* plan panel */}
       <Panel x={1150} y={150} w={360} h={300} fill={C.elevated} stroke={C.lineStrong} />
-      <Label x={1180} y={200} size={22} fill={C.doppler} mono>
-        PLAN · 3 STEPS
+      <Label x={1180} y={200} size={22} fill={C.doppler}>
+        Plan: 3 steps
       </Label>
       {["Open Export Settings", "Set format to PNG", "Click Export…"].map((s, i) => (
         <g key={s}>
@@ -43,8 +43,8 @@ export function OpenClickySchematic() {
           </Label>
         </g>
       ))}
-      <Label x={1180} y={428} size={22} fill={C.muted} mono>
-        ESC TO CANCEL · NO FRAMES SAVED
+      <Label x={1180} y={428} size={22} fill={C.muted}>
+        Esc to cancel
       </Label>
     </Frame>
   );

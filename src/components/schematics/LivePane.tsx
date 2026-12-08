@@ -40,16 +40,16 @@ export function LivePaneSchematic() {
       <rect x={360} y={640} width={220} height={14} rx={7} fill={C.elevated} />
       <rect x={1155} y={580} width={80} height={60} fill={C.elevated} />
       <rect x={1085} y={640} width={220} height={14} rx={7} fill={C.elevated} />
-      <Label x={826} y={164} size={22} fill={C.text2} mono anchor="end">
-        DISPLAY 1 · 60 FPS
+      <Label x={826} y={164} size={22} fill={C.text2} anchor="end">
+        Display 1
       </Label>
-      <Label x={1486} y={164} size={22} fill={C.text2} mono anchor="end">
-        DISPLAY 2 · SYNCED
+      <Label x={1486} y={164} size={22} fill={C.text2} anchor="end">
+        Display 2 · synced
       </Label>
 
       <Panel x={360} y={700} w={880} h={240} fill={C.surface} />
-      <Label x={400} y={756} size={22} fill={C.muted} mono>
-        SCENE · ACCRETION LOOP (SHADER)
+      <Label x={400} y={756} size={22} fill={C.muted}>
+        Scene: Accretion loop
       </Label>
       {[
         { t: "Pause on battery", on: true },

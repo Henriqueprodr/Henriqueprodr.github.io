@@ -36,21 +36,21 @@ export function NudgeSchematic() {
 
       {/* tasks corner panel */}
       <Panel x={1080} y={560} w={460} h={380} fill={C.surface} />
-      <Label x={1110} y={612} size={22} fill={C.muted} mono>
-        GOOGLE TASKS · TODAY
+      <Label x={1110} y={612} size={22} fill={C.muted}>
+        Today&apos;s tasks
       </Label>
       {[
-        { t: "Problem set 6", due: "OVERDUE", tone: C.disk },
+        { t: "Problem set 6", due: "Overdue", tone: C.disk },
         { t: "Email lab supervisor", due: "14:00", tone: C.muted },
         { t: "Read Ch. 9 pharmacology", due: "18:00", tone: C.muted },
-        { t: "Push LivePane build", due: "DONE", tone: C.bio },
+        { t: "Push LivePane build", due: "Done", tone: C.bio },
       ].map((row, i) => (
         <g key={row.t}>
           <rect x={1110} y={642 + i * 70} width={28} height={28} rx={8} fill={row.due === "DONE" ? C.bio : "none"} stroke={row.tone} strokeWidth="3" />
           <Label x={1156} y={666 + i * 70} size={26} fill={row.due === "DONE" ? C.muted : C.text}>
             {row.t}
           </Label>
-          <Label x={1510} y={666 + i * 70} size={20} fill={row.tone} mono anchor="end">
+          <Label x={1510} y={666 + i * 70} size={20} fill={row.tone} anchor="end">
             {row.due}
           </Label>
         </g>

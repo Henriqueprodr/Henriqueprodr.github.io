@@ -14,8 +14,8 @@ export function CommonplaceSchematic() {
   return (
     <Frame label="Commonplace schematic: saved tab sessions, tagged links and instant search">
       <Panel x={0} y={0} w={380} h={1000} r={0} fill={C.surface} stroke={C.line} />
-      <Label x={40} y={80} size={24} fill={C.muted} mono>
-        SESSIONS
+      <Label x={40} y={80} size={24} fill={C.muted}>
+        Sessions
       </Label>
       {SESSIONS.map((s, i) => (
         <g key={s}>
@@ -35,8 +35,8 @@ export function CommonplaceSchematic() {
         guide rna
       </Label>
       <rect x={658} y={84} width={3} height={36} fill={C.amber} />
-      <Label x={1500} y={112} size={24} fill={C.muted} mono anchor="end">
-        23 RESULTS · 4 MS
+      <Label x={1500} y={112} size={24} fill={C.muted} anchor="end">
+        23 results
       </Label>
 
       {CARDS.map((c, i) => {
@@ -49,7 +49,7 @@ export function CommonplaceSchematic() {
             <Bar x={x + 24} y={y + 180} w={260} fill={C.text2} o={0.8} />
             <Bar x={x + 24} y={y + 212} w={200} />
             <rect x={x + 24} y={y + 254} width={124} height={40} rx={20} fill="none" stroke={c.tone} strokeWidth="2" />
-            <Label x={x + 86} y={y + 282} size={22} fill={c.tone} mono anchor="middle">
+            <Label x={x + 86} y={y + 282} size={22} fill={c.tone} anchor="middle">
               {c.tag}
             </Label>
           </g>

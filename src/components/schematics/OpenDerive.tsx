@@ -11,8 +11,8 @@ export function OpenDeriveSchematic() {
   return (
     <Frame label="OpenDerive schematic: a derivation checked line by line with one flagged step and a hint">
       <Panel x={0} y={0} w={300} h={1000} r={0} fill={C.surface} stroke={C.line} />
-      <Label x={40} y={80} size={24} fill={C.muted} mono>
-        NOTEBOOKS
+      <Label x={40} y={80} size={24} fill={C.muted}>
+        Notebooks
       </Label>
       {["Calculus II", "Kinematics", "Linear maps", "Thermo"].map((n, i) => (
         <g key={n}>
@@ -52,16 +52,16 @@ export function OpenDeriveSchematic() {
       })}
 
       <Panel x={440} y={600} w={760} h={120} r={14} fill={C.elevated} stroke={C.amber} />
-      <Label x={472} y={648} size={24} fill={C.amber} mono>
-        HINT · STEP 04
+      <Label x={472} y={648} size={24} fill={C.amber}>
+        Hint for step 4
       </Label>
       <Label x={472} y={692} size={30} fill={C.text2}>
         Check the sign of cos π before simplifying.
       </Label>
 
       <Panel x={380} y={770} w={1140} h={170} r={14} fill={C.surface} />
-      <Label x={412} y={818} size={22} fill={C.doppler} mono>
-        PYTHON
+      <Label x={412} y={818} size={22} fill={C.doppler}>
+        Python
       </Label>
       <Label x={412} y={866} size={30} fill={C.text2} mono weight={400}>
         {"sp.diff(x**2*sp.sin(x), x).subs(x, sp.pi)"}
