@@ -25,12 +25,8 @@ export default async function Footer() {
             </a>
           ) : null}
         </nav>
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-text-muted">
-          <span>Built with WebGL2 &amp; Next.js</span>
-          <span aria-hidden>·</span>
-          <span>
-            © {year} {FULL_NAME}
-          </span>
+        <p className="text-[14px] text-text-muted">
+          © {year} {FULL_NAME}
         </p>
       </div>
     </footer>
