@@ -1,7 +1,7 @@
 // Personal links in one place — swap any value here and the whole site follows.
 
 export const FULL_NAME = "Henrique Rodrigues";
-export const SITE_URL = "https://henriqueprodr.github.io";
+export const SITE_URL = "https://henriquepr.com";
 
 export const GITHUB_USERNAME = "Henriqueprodr";
 export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
