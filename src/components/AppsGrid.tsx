@@ -14,9 +14,9 @@ export default async function AppsGrid() {
           lede="Native utilities I design, build and give away. Every one is free, open-source and built on Apple's own frameworks."
         />
         <ul className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {APPS.map((app, i) => (
+          {APPS.map((app) => (
             <li key={app.slug}>
-              <AppCard app={app} index={String(i + 1).padStart(2, "0")} meta={meta[app.slug]} />
+              <AppCard app={app} meta={meta[app.slug]} />
             </li>
           ))}
         </ul>
