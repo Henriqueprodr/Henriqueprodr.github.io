@@ -4,7 +4,7 @@ type Variant = "primary" | "secondary";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-pill font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 select-none";
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 select-none";
 
 const variants: Record<Variant, string> = {
   primary: "bg-text-primary text-void hover:bg-accent-amber hover:shadow-emission",

@@ -99,7 +99,7 @@ export function Markdown({ source }: { source: string }) {
         <ul key={k++} className="flex flex-col gap-1.5 pl-1">
           {items.map((it, j) => (
             <li key={j} className="flex gap-3 text-[15px] text-text-secondary">
-              <span aria-hidden className="mt-[0.7em] size-1 shrink-0 rounded-pill bg-text-muted" />
+              <span aria-hidden className="mt-[0.7em] size-1 shrink-0 rounded-full bg-text-muted" />
               <span>{inline(it, `li${k}-${j}`)}</span>
             </li>
           ))}

@@ -22,7 +22,7 @@ export function AppCard({ app, index, meta }: { app: AppSpec; index: string; met
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-8">
         <div className="flex items-center gap-2 font-mono text-[13px] text-text-muted">
-          <span className="inline-flex h-6 items-center gap-1.5 rounded-pill bg-inset px-2 text-text-secondary">
+          <span className="inline-flex h-6 items-center gap-1.5 rounded-control bg-inset px-2 text-text-secondary">
             <Star aria-hidden className="size-3.5 fill-accent-amber text-accent-amber" />
             <span className="sr-only">GitHub stars:</span>
             {meta.stars.toLocaleString("en-US")}

@@ -10,7 +10,7 @@ export function DownloadModule({ app, meta }: { app: AppSpec; meta: RepoMeta }) 
     <section aria-label={`Download ${app.name}`} className="flex flex-col items-center text-center">
       <a
         href={meta.downloadUrl}
-        className="inline-flex h-13 items-center gap-2.5 rounded-pill bg-text-primary px-7 text-[16px] font-medium text-void transition-[background-color,box-shadow] duration-200 hover:bg-accent-amber hover:shadow-emission"
+        className="inline-flex h-13 items-center gap-2.5 rounded-control bg-text-primary px-7 text-[16px] font-medium text-void transition-[background-color,box-shadow] duration-200 hover:bg-accent-amber hover:shadow-emission"
         {...(meta.assetName ? { download: meta.assetName } : { target: "_blank", rel: "noopener noreferrer" })}
       >
         <ArrowDown aria-hidden className="size-5" strokeWidth={2} />

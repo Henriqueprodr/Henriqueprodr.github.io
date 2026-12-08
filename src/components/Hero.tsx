@@ -20,11 +20,11 @@ export default function Hero() {
           <p
             data-intro-reveal
             style={delay(0)}
-            className="inline-flex max-w-full items-center gap-2.5 rounded-pill border border-border-subtle bg-surface/70 py-1.5 pr-3.5 pl-3 font-mono text-[13px] leading-snug text-text-secondary specular"
+            className="inline-flex max-w-full items-center gap-2.5 rounded-control border border-border-subtle bg-surface/70 py-1.5 pr-3.5 pl-3 font-mono text-[13px] leading-snug text-text-secondary specular"
           >
             <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
-              <span className="absolute inset-0 animate-ping rounded-pill bg-accent-bio opacity-60 motion-reduce:animate-none" />
-              <span className="relative size-1.5 rounded-pill bg-accent-bio" />
+              <span className="absolute inset-0 animate-ping rounded-full bg-accent-bio opacity-60 motion-reduce:animate-none" />
+              <span className="relative size-1.5 rounded-full bg-accent-bio" />
             </span>
             <span className="min-w-0">{STATUS_LINE}</span>
           </p>

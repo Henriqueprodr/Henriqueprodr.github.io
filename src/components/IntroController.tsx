@@ -41,7 +41,7 @@ export function SkipIntro() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.2 } }}
           transition={{ duration: 0.25 }}
-          className="fixed right-4 bottom-4 z-50 rounded-pill border border-border-strong bg-surface/80 px-4 py-2 font-mono text-[13px] tracking-wide text-text-secondary transition-colors hover:border-accent-amber hover:text-text-primary sm:right-6 sm:bottom-6"
+          className="fixed right-4 bottom-4 z-50 rounded-control border border-border-strong bg-surface/80 px-4 py-2 font-mono text-[13px] tracking-wide text-text-secondary transition-colors hover:border-accent-amber hover:text-text-primary sm:right-6 sm:bottom-6"
           aria-label="Skip intro animation"
         >
           [ Skip · ESC ]
@@ -57,7 +57,7 @@ export function ReplayIntroButton() {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(EVT_REPLAY))}
-      className="group inline-flex items-center gap-1.5 rounded-pill font-mono text-[13px] text-text-muted transition-colors hover:text-text-secondary motion-reduce:hidden"
+      className="group inline-flex items-center gap-1.5 rounded-control font-mono text-[13px] text-text-muted transition-colors hover:text-text-secondary motion-reduce:hidden"
     >
       <RotateCcw aria-hidden className="size-3.5 transition-transform duration-500 group-hover:-rotate-180" />
       Replay Intro

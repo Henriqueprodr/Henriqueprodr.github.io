@@ -70,7 +70,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-pill border border-border-strong bg-surface text-text-primary lg:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-control border border-border-strong bg-surface text-text-primary lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}

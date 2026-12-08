@@ -80,9 +80,9 @@ export default function About() {
                 >
                   <span className="flex items-center gap-2 font-mono text-[13px] text-text-muted">
                     {step.current ? (
-                      <span aria-label="current" className="size-1.5 shrink-0 rounded-pill bg-accent-bio" />
+                      <span aria-label="current" className="size-1.5 shrink-0 rounded-full bg-accent-bio" />
                     ) : (
-                      <span aria-hidden className="size-1.5 shrink-0 rounded-pill border border-border-strong" />
+                      <span aria-hidden className="size-1.5 shrink-0 rounded-full border border-border-strong" />
                     )}
                     {step.when}
                   </span>

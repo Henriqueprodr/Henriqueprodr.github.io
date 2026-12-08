@@ -19,8 +19,8 @@
   --color-accent-ice: #aac8ff;
   --color-accent-bio: #3fe0b0;
 
-  --radius-card: 8px;
-  --radius-pill: 9999px;
+  --radius-card: 2px;
+  --radius-control: 2px;
 
   --container-landing: 1160px;
   --container-editorial: 780px;

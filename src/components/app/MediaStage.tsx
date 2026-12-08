@@ -57,7 +57,7 @@ export function AppIcon({ app }: { app: AppSpec }) {
       className="relative flex size-12 shrink-0 items-center justify-center rounded-[11px] border border-border-strong bg-elevated font-display text-[18px] text-text-primary specular"
     >
       {app.monogram}
-      <span className="absolute top-1.5 right-1.5 size-1 rounded-pill bg-accent-amber" />
+      <span className="absolute top-1.5 right-1.5 size-1 rounded-full bg-accent-amber" />
     </span>
   );
 }
