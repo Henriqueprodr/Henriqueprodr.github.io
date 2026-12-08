@@ -1,120 +1,73 @@
 import { SectionHeader } from "./SectionHeader";
 
-const TRAJECTORY = [
+const TIMELINE = [
   {
-    when: "FALL 2026",
-    where: "Belfast, Northern Ireland",
-    what: "NUin program abroad at Queen's University Belfast.",
-    current: true,
+    when: "Jun 2024 – Aug 2026",
+    where: "Zerum IT, Brasília",
+    what: "Business Intelligence Intern",
+    now: false,
   },
   {
-    when: "SPRING 2027 →",
-    where: "Boston, Massachusetts",
-    what: "Northeastern University's Boston campus, onward.",
-    current: false,
+    when: "Fall 2026",
+    where: "Queen's University Belfast",
+    what: "NUin program abroad",
+    now: true,
   },
   {
-    when: "CLASS OF 2030",
-    where: "Northeastern University",
-    what: "B.S. Computer Science & Biology.",
-    current: false,
+    when: "Spring 2027 onward",
+    where: "Northeastern University, Boston",
+    what: "B.S. Computer Science & Biology, Class of 2030",
+    now: false,
   },
 ];
 
-const MATRIX = [
-  {
-    field: "Pharmacology & Neuropharmacology",
-    line: "How small molecules reach, bind and modulate neural targets, and how to model it.",
-  },
-  {
-    field: "Neuroscience",
-    line: "Circuit-level questions about how neural systems encode and change behaviour.",
-  },
-  {
-    field: "Gene Editing",
-    line: "CRISPR tooling, guide design and the computation behind predicting edit outcomes.",
-  },
-  {
-    field: "Computer Vision",
-    line: "Turning pixels into measurements, from microscopy to real-time screen understanding.",
-  },
-  {
-    field: "Machine Learning",
-    line: "Models trained on biological and behavioural data, built to stay inspectable.",
-  },
-  {
-    field: "Native macOS Systems Engineering",
-    line: "Swift, AppKit, ScreenCaptureKit and Metal tools that feel native and stay fast.",
-  },
-];
+const em = "text-text-primary";
 
 export default function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="scroll-mt-20 border-t border-border-subtle">
       <div className="mx-auto max-w-landing px-5 py-24 sm:px-8 sm:py-32">
-        <SectionHeader id="about-title" title="Interdisciplinary by design" />
+        <SectionHeader id="about-title" title="About" />
 
-        <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="mt-10 grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
+          <div className="max-w-[640px] space-y-5 text-[17px] text-text-secondary">
+            <p>
+              I&apos;m studying <span className={em}>Computer Science and Biology</span> at Northeastern, with minors in
+              Pharmaceutical Sciences and Entrepreneurial Startups. What fascinates me most is{" "}
+              <span className={em}>pharmacology and neuropharmacology</span>: how one molecule can reach a receptor in
+              the brain and change how someone thinks, feels or recovers. <span className={em}>Neuroscience</span>,{" "}
+              <span className={em}>gene editing</span>, <span className={em}>machine learning</span> and{" "}
+              <span className={em}>computer vision</span> are the other things I can&apos;t stop reading about, because
+              together they&apos;re how that work gets faster.
+            </p>
+            <p>
+              Bringing a drug to patients still takes over a decade, and most candidates fail along the way. I want to
+              use computation and machine learning to change that, starting with neurological and psychiatric
+              conditions, and I want to do it by <span className={em}>building companies</span>. Whether that ends up
+              being biotech, neurotech, computational drug discovery or cybersecurity, I&apos;d rather find out by
+              building than by guessing.
+            </p>
+            <p>
+              So far that&apos;s meant a business intelligence internship at <span className={em}>Zerum IT</span>, a
+              Brazilian cybersecurity company that builds software for government, and designing, building and
+              shipping <span className={em}>six native macOS apps</span> on my own.
+            </p>
+          </div>
+
           <div>
-            <h3 className="font-mono text-[13px] font-medium tracking-[0.12em] text-text-muted uppercase">
-              Identity &amp; trajectory
-            </h3>
-            <p className="mt-5 text-[17px] text-text-secondary">
-              I study a combined <span className="text-text-primary">Computer Science + Biology</span> major with minors
-              in <span className="text-text-primary">Pharmaceutical Sciences</span> and{" "}
-              <span className="text-text-primary">Entrepreneurial Startups</span> at{" "}
-              <span className="text-text-primary">Northeastern University</span> (Class of 2030).
-            </p>
-            <p className="mt-4 text-[17px] text-text-secondary">
-              This fall I&apos;m completing the <span className="text-text-primary">NUin program</span> abroad in
-              Northern Ireland at <span className="text-text-primary">Queen&apos;s University Belfast</span>, before
-              moving to Northeastern&apos;s <span className="text-text-primary">Boston</span> campus from Spring 2027
-              onward.
-            </p>
-
-            <ol className="mt-9 border-t border-border-subtle">
-              {TRAJECTORY.map((step) => (
-                <li
-                  key={step.when}
-                  className="grid grid-cols-[120px_minmax(0,1fr)] gap-4 border-b border-border-subtle py-4 sm:grid-cols-[150px_minmax(0,1fr)]"
-                >
-                  <span className="flex items-center gap-2 font-mono text-[13px] text-text-muted">
-                    {step.current ? (
-                      <span aria-label="current" className="size-1.5 shrink-0 rounded-full bg-accent-bio" />
-                    ) : (
-                      <span aria-hidden className="size-1.5 shrink-0 rounded-full border border-border-strong" />
-                    )}
+            <h3 className="text-[19px] text-text-primary">Where I&apos;ve been</h3>
+            <ol className="mt-4 border-t border-border-subtle">
+              {TIMELINE.map((step) => (
+                <li key={step.when} className="border-b border-border-subtle py-4">
+                  <p className="flex items-center gap-2 text-[14px] text-text-muted">
                     {step.when}
-                  </span>
-                  <span>
-                    <span className="block text-[15px] font-medium text-text-primary">{step.where}</span>
-                    <span className="block text-[14px] text-text-secondary">{step.what}</span>
-                  </span>
+                    {step.now ? <span className="font-medium text-accent-bio">Now</span> : null}
+                  </p>
+                  <p className="mt-1 text-[16px] font-medium text-text-primary">{step.where}</p>
+                  <p className="text-[15px] text-text-secondary">{step.what}</p>
                 </li>
               ))}
             </ol>
-          </div>
-
-          <div id="focus" className="scroll-mt-24">
-            <h3 className="font-mono text-[13px] font-medium tracking-[0.12em] text-text-muted uppercase">
-              Research &amp; technical matrix
-            </h3>
-            <ul className="mt-5 border-t border-border-subtle">
-              {MATRIX.map((row, i) => (
-                <li
-                  key={row.field}
-                  className="group grid grid-cols-[36px_minmax(0,1fr)] gap-x-4 border-b border-border-subtle py-5 transition-colors hover:bg-surface sm:grid-cols-[44px_minmax(0,1fr)]"
-                >
-                  <span className="pt-0.5 pl-1 font-mono text-[13px] text-text-muted transition-colors group-hover:text-accent-amber">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <p className="font-display text-[19px] text-text-primary">{row.field}</p>
-                    <p className="mt-1 text-[15px] text-text-secondary">{row.line}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>
