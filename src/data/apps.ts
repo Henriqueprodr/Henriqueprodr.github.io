@@ -2,6 +2,9 @@ import { GITHUB_USERNAME } from "./profile";
 
 export type Tone = "doppler" | "ice";
 
+/** "in-development" greys the app out: no download, no release details. */
+export type AppStatus = "released" | "in-development";
+
 export interface Capability {
   title: string;
   body: string;
@@ -17,6 +20,7 @@ export interface AppFallback {
 
 export interface AppSpec {
   slug: string;
+  status: AppStatus;
   name: string;
   monogram: string;
   repo: { owner: string; name: string };
@@ -43,6 +47,7 @@ const owner = GITHUB_USERNAME;
 export const APPS: AppSpec[] = [
   {
     slug: "betterdocky",
+    status: "in-development",
     name: "BetterDocky",
     monogram: "Bd",
     repo: { owner, name: "BetterDocky" },
@@ -85,6 +90,7 @@ export const APPS: AppSpec[] = [
   },
   {
     slug: "openderive",
+    status: "in-development",
     name: "OpenDerive",
     monogram: "Od",
     repo: { owner, name: "OpenDerive" },
@@ -128,6 +134,7 @@ export const APPS: AppSpec[] = [
   },
   {
     slug: "iris",
+    status: "in-development",
     name: "Iris",
     monogram: "Ir",
     repo: { owner, name: "Iris" },
@@ -169,6 +176,7 @@ export const APPS: AppSpec[] = [
   },
   {
     slug: "commonplace",
+    status: "in-development",
     name: "Commonplace",
     monogram: "Cp",
     repo: { owner, name: "Commonplace" },
@@ -209,6 +217,7 @@ export const APPS: AppSpec[] = [
   },
   {
     slug: "nudge",
+    status: "in-development",
     name: "Nudge",
     monogram: "Nu",
     repo: { owner, name: "Nudge" },
@@ -249,6 +258,7 @@ export const APPS: AppSpec[] = [
   },
   {
     slug: "livepane",
+    status: "in-development",
     name: "LivePane",
     monogram: "Lp",
     repo: { owner, name: "LivePane" },
@@ -289,6 +299,10 @@ export const APPS: AppSpec[] = [
     },
   },
 ];
+
+export function isInDevelopment(app: AppSpec): boolean {
+  return app.status === "in-development";
+}
 
 export function getApp(slug: string): AppSpec | undefined {
   return APPS.find((app) => app.slug === slug);
