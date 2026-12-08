@@ -3,13 +3,11 @@ import { ArrowRight, Star } from "lucide-react";
 import type { AppSpec } from "@/data/apps";
 import type { RepoMeta } from "@/lib/github";
 import { CategoryPill } from "./CategoryPill";
+import { pillClass } from "./PillLink";
 
 export function AppCard({ app, meta }: { app: AppSpec; meta: RepoMeta }) {
   return (
-    <Link
-      href={`/apps/${app.slug}`}
-      className="group relative flex h-full flex-col rounded-card border border-border-subtle bg-surface p-6 specular transition-[transform,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:bg-elevated motion-reduce:hover:translate-y-0 sm:p-7"
-    >
+    <article className="relative flex h-full flex-col rounded-card border border-border-subtle bg-surface p-6 specular sm:p-7">
       <div>
         <CategoryPill tone={app.tone}>{app.category}</CategoryPill>
       </div>
@@ -27,11 +25,19 @@ export function AppCard({ app, meta }: { app: AppSpec; meta: RepoMeta }) {
           <span aria-hidden>·</span>
           <span>{meta.version}</span>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-[14px] font-medium text-text-primary">
+        <Link
+          href={`/apps/${app.slug}`}
+          aria-label={`${app.name} details and download`}
+          className={pillClass(
+            "secondary",
+            "sm",
+            "group/btn ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
+          )}
+        >
           Details &amp; download
-          <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-        </span>
+          <ArrowRight aria-hidden className="transition-transform duration-200 group-hover/btn:translate-x-1" />
+        </Link>
       </div>
-    </Link>
+    </article>
   );
 }
