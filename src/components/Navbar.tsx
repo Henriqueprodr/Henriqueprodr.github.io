@@ -4,15 +4,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
+import { FULL_NAME } from "@/data/profile";
 import { ProfileLinks } from "./ProfileLinks";
 
 const ANCHORS = [
   { href: "/#apps", label: "Apps" },
-  { href: "/#focus", label: "Focus" },
   { href: "/#about", label: "About" },
 ];
 
-export default function Navbar() {
+/** `hasLogo` is true when public/logo.svg exists; it renders as a tinted mask. */
+export default function Navbar({ hasLogo = false }: { hasLogo?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -47,30 +48,35 @@ export default function Navbar() {
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-landing items-center justify-between gap-6 px-5 sm:px-8">
         <Link
           href="/"
-          className="rounded-sm font-mono text-[14px] font-medium tracking-[0.08em] text-text-primary"
+          className="inline-flex h-9 items-center gap-2.5 rounded-sm font-display text-[17px] text-text-primary"
           onClick={() => setOpen(false)}
         >
-          HR <span className="text-text-muted">{"//"}</span> 00
+          {hasLogo ? (
+            <span aria-hidden className="size-6 bg-text-primary [mask:url(/logo.svg)_center/contain_no-repeat]" />
+          ) : null}
+          {FULL_NAME}
         </Link>
 
-        <ul className="hidden items-center gap-8 lg:flex">
-          {ANCHORS.map((a) => (
-            <li key={a.href}>
-              <Link
-                href={a.href}
-                className="rounded-sm font-mono text-[13px] tracking-[0.12em] text-text-muted uppercase transition-colors hover:text-text-primary"
-              >
-                {a.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <ProfileLinks size="sm" className="hidden lg:flex" />
+        <div className="hidden items-center gap-4 lg:flex">
+          <ul className="flex items-center gap-1">
+            {ANCHORS.map((a) => (
+              <li key={a.href}>
+                <Link
+                  href={a.href}
+                  className="inline-flex h-9 items-center rounded-sm px-3 text-[14px] text-text-secondary transition-colors hover:text-text-primary"
+                >
+                  {a.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <span aria-hidden className="h-5 w-px bg-border-strong" />
+          <ProfileLinks size="sm" compact />
+        </div>
 
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-control border border-border-strong bg-surface text-text-primary lg:hidden"
+          className="inline-flex size-9 items-center justify-center rounded-control border border-border-strong bg-surface text-text-primary lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -96,7 +102,7 @@ export default function Navbar() {
                   <Link
                     href={a.href}
                     onClick={() => setOpen(false)}
-                    className="flex h-12 items-center font-mono text-[14px] tracking-[0.12em] text-text-secondary uppercase"
+                    className="flex h-12 items-center text-[15px] text-text-secondary"
                   >
                     {a.label}
                   </Link>

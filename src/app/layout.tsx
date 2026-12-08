@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import Footer from "@/components/Footer";
@@ -50,6 +52,9 @@ export const viewport: Viewport = {
 
 // Runs before first paint: only mark the intro as playing when it really will,
 // so the hero is never hidden without JavaScript or under reduced motion.
+// Drop a single-colour public/logo.svg in to show a mark next to the name.
+const HAS_LOGO = existsSync(join(process.cwd(), "public", "logo.svg"));
+
 const introScript = `(function(){try{var p=location.pathname;if(p!=="/"&&p!=="")return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(sessionStorage.getItem("bh_intro_seen")==="1")return;document.documentElement.setAttribute("data-intro","play");}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -69,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Navbar />
+        <Navbar hasLogo={HAS_LOGO} />
         <div className="flex-1">{children}</div>
         <Footer />
       </body>

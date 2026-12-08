@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type Variant = "primary" | "secondary";
-type Size = "sm" | "md" | "lg";
+type Size = "icon" | "sm" | "md" | "lg";
 
 const base =
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 select-none";
@@ -13,6 +13,7 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
+  icon: "size-9 [&_svg]:size-4",
   sm: "h-9 px-3.5 text-[14px] [&_svg]:size-4",
   md: "h-11 px-5 text-[15px] [&_svg]:size-[18px]",
   lg: "h-12 px-6 text-[16px] [&_svg]:size-5",
@@ -30,6 +31,7 @@ interface PillLinkProps {
   external?: boolean;
   className?: string;
   ariaLabel?: string;
+  title?: string;
   download?: boolean;
 }
 
@@ -41,6 +43,7 @@ export function PillLink({
   external = false,
   className = "",
   ariaLabel,
+  title,
   download,
 }: PillLinkProps) {
   return (
@@ -48,6 +51,7 @@ export function PillLink({
       href={href}
       className={pillClass(variant, size, className)}
       aria-label={ariaLabel}
+      title={title}
       download={download}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >

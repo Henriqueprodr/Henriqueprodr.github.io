@@ -3,17 +3,29 @@ import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "@/data/profile";
 import { GitHubMark, LinkedInMark } from "./icons";
 import { PillLink } from "./PillLink";
 
-/** The three profile pills: GitHub, LinkedIn, Resume. */
-export function ProfileLinks({ size = "md", className = "" }: { size?: "sm" | "md" | "lg"; className?: string }) {
+/**
+ * GitHub, LinkedIn and Resume buttons. `compact` renders GitHub and LinkedIn
+ * as icon-only squares (used in the nav bar).
+ */
+export function ProfileLinks({
+  size = "md",
+  compact = false,
+  className = "",
+}: {
+  size?: "sm" | "md" | "lg";
+  compact?: boolean;
+  className?: string;
+}) {
+  const iconSize = compact ? "icon" : size;
   return (
-    <div className={`flex flex-wrap items-center gap-2.5 ${className}`}>
-      <PillLink href={GITHUB_URL} external size={size} ariaLabel="GitHub profile (opens in a new tab)">
+    <div className={`flex flex-wrap items-center ${compact ? "gap-2" : "gap-2.5"} ${className}`}>
+      <PillLink href={GITHUB_URL} external size={iconSize} ariaLabel="GitHub profile (opens in a new tab)" title={compact ? "GitHub" : undefined}>
         <GitHubMark />
-        GitHub
+        {compact ? null : "GitHub"}
       </PillLink>
-      <PillLink href={LINKEDIN_URL} external size={size} ariaLabel="LinkedIn profile (opens in a new tab)">
+      <PillLink href={LINKEDIN_URL} external size={iconSize} ariaLabel="LinkedIn profile (opens in a new tab)" title={compact ? "LinkedIn" : undefined}>
         <LinkedInMark />
-        LinkedIn
+        {compact ? null : "LinkedIn"}
       </PillLink>
       <PillLink href={RESUME_URL} external size={size} ariaLabel="Resume PDF (opens in a new tab)">
         <FileText aria-hidden strokeWidth={1.75} />
