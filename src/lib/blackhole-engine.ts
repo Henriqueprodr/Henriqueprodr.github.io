@@ -335,7 +335,7 @@ export class BlackHoleEngine {
     const gridHRef = this.rows * CELL_H;
 
     // Settled hero placement: upper-right on desktop, top-centre in portrait.
-    const target = this.portrait ? { x: 0.5, y: 0.3, zoom: 0.92 } : { x: 0.7, y: 0.4, zoom: 0.62 };
+    const target = this.portrait ? { x: 0.5, y: 0.22, zoom: 0.78 } : { x: 0.7, y: 0.4, zoom: 0.62 };
     const k = f.layout;
     const offX = (target.x - 0.5) * gridWRef * k;
     const offY = (0.5 - target.y) * gridHRef * k;
