@@ -35,12 +35,11 @@ export const metadata: Metadata = {
     template: `%s · ${FULL_NAME}`,
   },
   description:
-    "Henrique Rodrigues builds native macOS tools and computational systems at the intersection of computer science, biology, neuropharmacology, and machine learning.",
+    "Henrique Rodrigues studies CS and Biology at Northeastern and builds open-source native macOS apps.",
   openGraph: {
     type: "website",
     title: FULL_NAME,
-    description:
-      "Open-source macOS tools and computational systems across computer science, biology, neuropharmacology, and machine learning.",
+    description: "CS and Biology at Northeastern. Open-source native macOS apps.",
     url: SITE_URL,
   },
 };
