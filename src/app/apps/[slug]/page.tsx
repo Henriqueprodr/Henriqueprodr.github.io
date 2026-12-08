@@ -13,6 +13,8 @@ import { AppIcon, MediaStage } from "@/components/app/MediaStage";
 import { ReleaseNotes } from "@/components/app/ReleaseNotes";
 import { Specs } from "@/components/app/Specs";
 
+const BANNER_ALT = "Henrique Rodrigues, CS + Biology at Northeastern, beside the Mandelbrot set in glowing halftone dots";
+
 export function generateStaticParams() {
   return APPS.map((app) => ({ slug: app.slug }));
 }
@@ -24,7 +26,12 @@ export async function generateMetadata({ params }: PageProps<"/apps/[slug]">): P
   return {
     title: `${app.name} for macOS`,
     description: `${app.tagline} ${app.description}`,
-    openGraph: { title: `${app.name} — ${app.tagline}`, description: app.description },
+    // A page-level openGraph replaces the root one, so the shared banner is listed again here.
+    openGraph: {
+      title: `${app.name} — ${app.tagline}`,
+      description: app.description,
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: BANNER_ALT }],
+    },
   };
 }
 
