@@ -1,0 +1,57 @@
+import type { ReactNode } from "react";
+
+type Variant = "primary" | "secondary";
+type Size = "sm" | "md" | "lg";
+
+const base =
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-pill font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 select-none";
+
+const variants: Record<Variant, string> = {
+  primary: "bg-text-primary text-void hover:bg-accent-amber hover:shadow-emission",
+  secondary:
+    "border border-border-strong bg-surface text-text-primary specular hover:border-accent-amber/60 hover:bg-elevated",
+};
+
+const sizes: Record<Size, string> = {
+  sm: "h-9 px-3.5 text-[14px] [&_svg]:size-4",
+  md: "h-11 px-5 text-[15px] [&_svg]:size-[18px]",
+  lg: "h-12 px-6 text-[16px] [&_svg]:size-5",
+};
+
+export function pillClass(variant: Variant = "secondary", size: Size = "md", extra = "") {
+  return `${base} ${variants[variant]} ${sizes[size]} ${extra}`.trim();
+}
+
+interface PillLinkProps {
+  href: string;
+  children: ReactNode;
+  variant?: Variant;
+  size?: Size;
+  external?: boolean;
+  className?: string;
+  ariaLabel?: string;
+  download?: boolean;
+}
+
+export function PillLink({
+  href,
+  children,
+  variant = "secondary",
+  size = "md",
+  external = false,
+  className = "",
+  ariaLabel,
+  download,
+}: PillLinkProps) {
+  return (
+    <a
+      href={href}
+      className={pillClass(variant, size, className)}
+      aria-label={ariaLabel}
+      download={download}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {children}
+    </a>
+  );
+}
