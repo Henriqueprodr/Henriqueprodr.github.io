@@ -50,7 +50,7 @@ export default function Navbar() {
           className="rounded-sm font-mono text-[14px] font-medium tracking-[0.08em] text-text-primary"
           onClick={() => setOpen(false)}
         >
-          HR <span className="text-text-muted">//</span> 00
+          HR <span className="text-text-muted">{"//"}</span> 00
         </Link>
 
         <ul className="hidden items-center gap-8 lg:flex">
