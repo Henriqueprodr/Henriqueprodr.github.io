@@ -1,0 +1,24 @@
+# deps
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.pem
+.vercel
+
+# debug
+npm-debug.log*
+
+# env
+.env*
+
+# local verification artifacts
+/.verify/
