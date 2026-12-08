@@ -1,8 +1,8 @@
 # Cloudflare response headers (GitHub Pages ignores this file).
 # script-src needs 'unsafe-inline' for Next's inline RSC payload and the pre-paint intro script;
-# ascii-magic.com serves the hero's <ascii-art> runtime.
+# ascii-magic.com serves the hero's <ascii-art> runtime; cloudflareinsights.com is Cloudflare Web Analytics.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.ascii-magic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://www.ascii-magic.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.ascii-magic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://www.ascii-magic.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
