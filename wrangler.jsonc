@@ -1,0 +1,16 @@
+// Cloudflare Worker serving the static export (out/) at henriquepr.com.
+// Deploy: GITHUB_PAGES=true npm run build && npx wrangler deploy
+// public/_headers (copied into out/) sets the CSP and other response headers.
+{
+  "name": "henriquepr",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "henriquepr.com", "custom_domain": true },
+    { "pattern": "www.henriquepr.com", "custom_domain": true }
+  ]
+}
