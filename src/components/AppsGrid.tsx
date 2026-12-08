@@ -1,4 +1,4 @@
-import { APPS, APP_COUNT } from "@/data/apps";
+import { APPS } from "@/data/apps";
 import { getAllRepoMeta } from "@/lib/github";
 import { AppCard } from "./AppCard";
 import { SectionHeader } from "./SectionHeader";
@@ -9,8 +9,6 @@ export default async function AppsGrid() {
     <section id="apps" aria-labelledby="apps-title" className="scroll-mt-20 border-t border-border-subtle">
       <div className="mx-auto max-w-landing px-5 py-24 sm:px-8 sm:py-32">
         <SectionHeader
-          index="01"
-          label={`Open source · ${String(APP_COUNT).padStart(2, "0")} tools`}
           id="apps-title"
           title="Open-source macOS tools"
           lede="Native utilities I design, build and give away. Every one is free, open-source and built on Apple's own frameworks."

@@ -52,7 +52,7 @@ export default function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="scroll-mt-20 border-t border-border-subtle">
       <div className="mx-auto max-w-landing px-5 py-24 sm:px-8 sm:py-32">
-        <SectionHeader index="02" label="Focus & trajectory" id="about-title" title="Interdisciplinary by design" />
+        <SectionHeader id="about-title" title="Interdisciplinary by design" />
 
         <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
