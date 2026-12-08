@@ -26,3 +26,6 @@ npm-debug.log*
 # build output
 /build
 /coverage
+
+# resume build output
+/design/resume/build/
