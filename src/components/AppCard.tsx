@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Hammer, Star } from "lucide-react";
 import { isInDevelopment, type AppSpec } from "@/data/apps";
 import type { RepoMeta } from "@/lib/github";
+import { AppIcon } from "./app/MediaStage";
 import { CategoryPill } from "./CategoryPill";
 import { pillClass } from "./PillLink";
 
@@ -19,11 +20,17 @@ export function AppCard({ app, meta }: { app: AppSpec; meta: RepoMeta }) {
   const dev = isInDevelopment(app);
   return (
     <article className="relative flex h-full flex-col rounded-card border border-border-subtle bg-surface p-6 specular sm:p-7">
-      <div className={dev ? "opacity-55 grayscale" : undefined}>
-        <div>
+      <div className="flex items-start justify-between gap-4">
+        {/* macOS icon art carries ~10% transparent margin; pull it out so the tile lines up with the text. */}
+        <div className="-mt-1.5 -ml-1.5">
+          <AppIcon app={app} size={60} />
+        </div>
+        <div className={dev ? "opacity-55 grayscale" : undefined}>
           <CategoryPill tone={app.tone}>{app.category}</CategoryPill>
         </div>
+      </div>
 
+      <div className={dev ? "opacity-55 grayscale" : undefined}>
         <h3 className="mt-6 text-[26px] text-text-primary">{app.name}</h3>
         <p className="mt-2.5 max-w-[46ch] text-[15px] leading-relaxed text-text-secondary">{app.valueProp}</p>
       </div>

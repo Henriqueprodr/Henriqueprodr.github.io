@@ -43,18 +43,20 @@ export function MediaStage({ app }: { app: AppSpec }) {
   );
 }
 
-export function AppIcon({ app }: { app: AppSpec }) {
+/** The app's icon from public/media/{slug}-icon.png, or a monogram tile until one exists. */
+export function AppIcon({ app, size = 48 }: { app: AppSpec; size?: number }) {
   const png = path.join(process.cwd(), "public", "media", `${app.slug}-icon.png`);
   if (fs.existsSync(png)) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={`/media/${app.slug}-icon.png`} alt="" width={48} height={48} className="size-12" />
+      <img src={`/media/${app.slug}-icon.png`} alt="" width={size} height={size} className="shrink-0" />
     );
   }
   return (
     <span
       aria-hidden
-      className="flex size-12 shrink-0 items-center justify-center rounded-card border border-border-strong bg-elevated font-display text-[18px] text-text-primary specular"
+      style={{ width: size, height: size }}
+      className="flex shrink-0 items-center justify-center rounded-card border border-border-strong bg-elevated font-display text-[18px] text-text-primary specular"
     >
       {app.monogram}
     </span>
