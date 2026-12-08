@@ -71,9 +71,12 @@ vec3 sky(vec3 d, float t) {
   float bd = dot(d, bandAxis) / 0.17;
   float band = exp(-bd * bd);
   float wisps = 0.55 + 0.45 * sin(theta * 7.0 + sin(phi * 9.0) * 2.0) * sin(phi * 13.0 + theta * 3.0);
-  vec3 col = vec3(70.0, 60.0, 95.0) * (band * wisps) + vec3(120.0, 85.0, 60.0) * (band * band * band * wisps);
+  // Palette note: the script's violet band (70,60,95) and magenta nebula
+  // (35,10,55) are re-tinted to slate / polar-jet blue (DESIGN.md: no purple).
+  // Same structure and luminance, cooler hue.
+  vec3 col = vec3(56.0, 64.0, 86.0) * (band * wisps) + vec3(120.0, 88.0, 56.0) * (band * band * band * wisps);
   float neb = (0.5 + 0.5 * sin(d.x * 4.0 + d.y * 2.5)) * (0.5 + 0.5 * sin(d.z * 3.5 - d.y * 4.0));
-  col += vec3(35.0, 10.0, 55.0) * (neb * neb * neb);
+  col += vec3(10.0, 22.0, 50.0) * (neb * neb * neb);
   float gi = floor(theta * 70.0);
   float gj = floor(phi * 70.0);
   float h = fract(sin(gi * 127.1 + gj * 311.7) * 43758.5453);
