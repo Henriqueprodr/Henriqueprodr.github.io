@@ -11,7 +11,7 @@ export default async function AppsGrid() {
         <SectionHeader
           id="apps-title"
           title="Open-source macOS apps"
-          lede="Things I built for my own Mac and then open-sourced. All free, all native."
+          lede="Things I'm building for my own Mac. They're all still in development, and each will be free, native and open source when it ships."
         />
         <ul className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2">
           {APPS.map((app) => (
