@@ -25,7 +25,7 @@ export interface AppSpec {
   tagline: string;
   /** Two sentences for the app page header. */
   description: string;
-  /** One sharp line for the landing-page card. */
+  /** One line for the landing-page card. */
   valueProp: string;
   arch: string;
   minMacOS: string;
@@ -48,10 +48,10 @@ export const APPS: AppSpec[] = [
     repo: { owner, name: "BetterDocky" },
     category: "Dock & Launcher",
     tone: "doppler",
-    tagline: "The macOS dock, re-engineered for speed and focus.",
+    tagline: "A faster Mac dock with widgets built in.",
     description:
-      "BetterDocky is an open-source custom dock with glanceable live widgets for Calendar, Reminders, Weather and Now Playing, plus Smart Stacks and live window previews. An instant searchable launcher, rich inline folders and AppleScript automation keep everything one keystroke away.",
-    valueProp: "A faster, widget-aware dock with live previews, Smart Stacks and an instant launcher.",
+      "BetterDocky replaces the macOS Dock with one that shows your calendar, reminders, weather and what's playing right in the bar. Hover an app to see its windows, open a launcher from anywhere, and script the whole thing with AppleScript.",
+    valueProp: "A replacement dock with live widgets, window previews and a quick launcher.",
     arch: "Universal",
     minMacOS: "macOS 14+",
     license: "MIT",
@@ -59,21 +59,21 @@ export const APPS: AppSpec[] = [
     notarized: false,
     homebrew: "brew install --cask henriqueprodr/tap/betterdocky",
     capabilities: [
-      { title: "Live widgets", body: "Calendar, Reminders, Weather and Now Playing render inline in the dock, updating without opening an app." },
-      { title: "Smart Stacks", body: "Stacks reorder by time of day and recent use, so the next thing you need sits under the cursor." },
-      { title: "Live window previews", body: "Hover any running app to see its real windows and jump straight to the one you want." },
-      { title: "Instant launcher", body: "A fuzzy, keyboard-first launcher for apps, files and folders, summoned from anywhere." },
-      { title: "Rich inline folders", body: "Folders expand as grids or lists with Quick Look, drag-out and per-folder sorting." },
-      { title: "AppleScript automation", body: "Every dock item and action is scriptable, so layouts can change with your focus mode." },
+      { title: "Widgets in the dock", body: "Calendar, Reminders, Weather and Now Playing sit in the dock and update on their own." },
+      { title: "Smart Stacks", body: "Stacks reorder themselves based on the time of day and what you've used recently." },
+      { title: "Window previews", body: "Hover a running app to see its open windows and click straight into the right one." },
+      { title: "Launcher", body: "Type to find any app, file or folder from a shortcut, without reaching for the mouse." },
+      { title: "Folders that open in place", body: "Folders expand as a grid or list, with Quick Look and drag-and-drop." },
+      { title: "AppleScript", body: "Every item and action is scriptable, so you can swap layouts with a script or a Focus mode." },
     ],
     underTheHood: {
-      summary: "A borderless AppKit panel at the status-window level, with SwiftUI views hosted for each item.",
+      summary: "The dock is a borderless AppKit panel, and each item inside it is a SwiftUI view.",
       points: [
-        "SwiftUI + AppKit (NSPanel, NSHostingView) for a non-activating, always-available dock surface",
-        "ScreenCaptureKit for low-overhead live window thumbnails",
-        "EventKit and WeatherKit for widget data; MediaRemote bridge for Now Playing",
-        "Accessibility API for window focus and per-window actions",
-        "OSA scripting dictionary (sdef) exposing items, stacks and layouts",
+        "SwiftUI inside an NSPanel that never steals focus from the app you're using",
+        "ScreenCaptureKit for the window thumbnails",
+        "EventKit and WeatherKit for widget data, and MediaRemote for Now Playing",
+        "The Accessibility API to focus and act on individual windows",
+        "A scripting dictionary (sdef) for items, stacks and layouts",
       ],
     },
     fallback: {
@@ -90,10 +90,10 @@ export const APPS: AppSpec[] = [
     repo: { owner, name: "OpenDerive" },
     category: "STEM · Verification",
     tone: "ice",
-    tagline: "Open-source STEM notebook that verifies your math as you write.",
+    tagline: "A math notebook that checks your work as you write it.",
     description:
-      "OpenDerive checks algebra, calculus and physics derivations line by line, flagging the exact step that went wrong with a targeted hint instead of the answer. Inline Python verification, clean LaTeX, PDF and SVG export, and local-first storage keep your work yours.",
-    valueProp: "A math notebook that checks every derivation step and hints at mistakes without spoiling answers.",
+      "OpenDerive checks algebra, calculus and physics derivations one line at a time. When a step is wrong it tells you which one and gives you a hint, not the answer. You can test claims with Python inline, export to LaTeX, PDF or SVG, and everything stays on your Mac.",
+    valueProp: "Checks every step of a derivation and hints at the mistake without giving away the answer.",
     arch: "Apple Silicon",
     minMacOS: "macOS 14+",
     license: "MIT",
@@ -101,21 +101,21 @@ export const APPS: AppSpec[] = [
     notarized: false,
     homebrew: "brew install --cask henriqueprodr/tap/openderive",
     capabilities: [
-      { title: "Step-by-step checking", body: "Each line is compared to the one before it, so an error is pinned to the step where it first appears." },
-      { title: "Hints, not answers", body: "Flags point at the operation that broke equivalence and suggest what to re-check, leaving the solving to you." },
-      { title: "Algebra, calculus, physics", body: "Equivalence, derivatives, integrals and unit-aware physics expressions are all verifiable." },
-      { title: "Inline Python", body: "Drop a Python cell next to a derivation to test a claim numerically before you trust it." },
-      { title: "LaTeX / PDF / SVG export", body: "Notebooks export to clean LaTeX source, print-ready PDF or crisp SVG figures." },
-      { title: "Local-first", body: "Notebooks are plain files on your disk; nothing is uploaded to verify your work." },
+      { title: "Line-by-line checking", body: "Each line is checked against the one before it, so you see exactly where a mistake first shows up." },
+      { title: "Hints instead of answers", body: "It points at the step that broke and suggests what to look at again. The solving is still yours." },
+      { title: "Algebra, calculus and physics", body: "Simplification, derivatives, integrals and physics expressions with units." },
+      { title: "Python cells", body: "Put a Python cell next to a derivation to check a result numerically." },
+      { title: "Export", body: "Save notebooks as LaTeX, PDF or SVG." },
+      { title: "Stays on your Mac", body: "Notebooks are plain files. Nothing gets uploaded to check your work." },
     ],
     underTheHood: {
-      summary: "A SwiftUI document app whose verifier runs a symbolic engine in a sandboxed helper process.",
+      summary: "A SwiftUI document app. The checker runs a symbolic math engine in a separate helper process.",
       points: [
-        "SwiftUI DocumentGroup with a custom text system for math input",
-        "Symbolic equivalence via an embedded CAS in an XPC helper, isolated from the UI",
-        "Embedded Python runtime for inline numeric checks",
-        "Core Text / PDFKit pipeline for LaTeX-faithful PDF and SVG export",
-        "Plain-file storage with File Coordination for iCloud-free local sync",
+        "SwiftUI DocumentGroup with a custom text view for writing math",
+        "A computer algebra system in an XPC helper, kept separate from the UI",
+        "An embedded Python runtime for the numeric checks",
+        "Core Text and PDFKit for PDF and SVG export",
+        "Plain files on disk, using File Coordination",
       ],
     },
     fallback: {
@@ -132,10 +132,10 @@ export const APPS: AppSpec[] = [
     repo: { owner, name: "OpenClicky" },
     category: "Desktop AI",
     tone: "doppler",
-    tagline: "Screen-aware cursor & desktop AI assistant for macOS.",
+    tagline: "An AI assistant that can see your screen and point at things.",
     description:
-      "OpenClicky is summoned on demand with a hotkey and understands whatever app is on screen, with no plugins required. It points, draws guidance directly over the interface and runs transparent desktop workflows, without storing screenshots.",
-    valueProp: "A hotkey-summoned assistant that sees your screen, points at the answer and keeps no screenshots.",
+      "Press a hotkey and OpenClicky looks at whatever app you have open, with no plugins. It answers by moving a cursor to the right button or drawing on top of the app, and it can run multi-step tasks you can watch and stop. It never saves screenshots.",
+    valueProp: "Press a hotkey, ask about what's on screen, and it points at the answer. No screenshots saved.",
     arch: "Apple Silicon",
     minMacOS: "macOS 14.2+",
     license: "MIT",
@@ -143,20 +143,20 @@ export const APPS: AppSpec[] = [
     notarized: false,
     homebrew: "brew install --cask henriqueprodr/tap/openclicky",
     capabilities: [
-      { title: "On-demand only", body: "Nothing runs until you press the hotkey; the assistant sees a single frame, then lets go." },
-      { title: "Understands any app", body: "Reads what is visible on screen plus the accessibility tree, so it works without per-app plugins." },
-      { title: "Points and draws", body: "Answers appear as a cursor that moves to the right control and annotations drawn over the UI." },
-      { title: "Transparent workflows", body: "Multi-step actions are shown as a plan you can read, pause or cancel before anything is clicked." },
-      { title: "Zero screenshot storage", body: "Frames live in memory for the duration of a request and are discarded immediately after." },
+      { title: "Only when you ask", body: "Nothing runs until you press the hotkey. It looks at one frame and then stops." },
+      { title: "Works in any app", body: "It reads the screen and the accessibility tree, so no app needs a plugin." },
+      { title: "Shows you where", body: "Answers come as a cursor moving to the right control, or notes drawn over the app." },
+      { title: "Tasks you can follow", body: "Multi-step actions show up as a plan you can read, pause or cancel before anything gets clicked." },
+      { title: "No saved screenshots", body: "Each frame stays in memory for one request and is thrown away right after." },
     ],
     underTheHood: {
-      summary: "A menu-bar agent pairing a single-frame capture with the accessibility tree, rendered through a click-through overlay.",
+      summary: "A menu-bar app that combines one screen capture with the accessibility tree, and draws through a click-through overlay.",
       points: [
-        "ScreenCaptureKit single-frame capture (macOS 14.2+ SCScreenshotManager)",
-        "Accessibility API (AXUIElement) for element geometry and roles",
-        "Transparent, click-through NSWindow overlay for cursor and annotations",
-        "Global hotkey via Carbon event taps, permission-gated",
-        "Pluggable model backends; no frame is written to disk",
+        "ScreenCaptureKit's SCScreenshotManager for single-frame capture (macOS 14.2+)",
+        "The Accessibility API (AXUIElement) for where controls are and what they do",
+        "A transparent, click-through NSWindow for the cursor and drawings",
+        "A global hotkey through an event tap",
+        "Swappable model backends; frames are never written to disk",
       ],
     },
     fallback: {
@@ -173,10 +173,10 @@ export const APPS: AppSpec[] = [
     repo: { owner, name: "Commonplace" },
     category: "Research Capture",
     tone: "ice",
-    tagline: "Original macOS sanctuary for every tab and link you actually care about.",
+    tagline: "Save your tabs and links so you can close them.",
     description:
-      "Commonplace captures, tags and instantly searches saved links and whole research tab sessions, all stored locally. Close dozens of browser tabs without losing the threads that matter.",
-    valueProp: "Save whole tab sessions and links locally, tag them, and find any of them instantly.",
+      "Commonplace saves links and whole windows of research tabs, lets you tag them, and finds any of them as you type. Everything is stored on your Mac, so you can close forty tabs without losing track of any.",
+    valueProp: "Save whole windows of tabs, tag them, and find any link again in seconds.",
     arch: "Universal",
     minMacOS: "macOS 14+",
     license: "MIT",
@@ -184,19 +184,19 @@ export const APPS: AppSpec[] = [
     notarized: false,
     homebrew: "brew install --cask henriqueprodr/tap/commonplace",
     capabilities: [
-      { title: "Session capture", body: "Save every open tab in a window as one named research session, restorable in a click." },
-      { title: "Quick tagging", body: "Tag links and sessions from a keyboard palette as you capture them." },
-      { title: "Instant search", body: "Full-text search across titles, URLs, tags and your own notes, as you type." },
-      { title: "Local by default", body: "Your library is a local database on your Mac; no account and no sync server required." },
-      { title: "Works with your browsers", body: "Capture from Safari, Chrome and Arc through the share menu or a global shortcut." },
+      { title: "Save a whole window", body: "Save every tab in a window as one named session and reopen it later in one click." },
+      { title: "Tags", body: "Tag links and sessions from the keyboard while you save them." },
+      { title: "Search", body: "Search titles, URLs, tags and your notes as you type." },
+      { title: "No account", body: "Your library is a database on your Mac. No sign-up, no sync server." },
+      { title: "Your browsers", body: "Save from Safari, Chrome or Arc with the share menu or a keyboard shortcut." },
     ],
     underTheHood: {
-      summary: "A SwiftUI app over a local SQLite store with FTS5 full-text search.",
+      summary: "A SwiftUI app on top of a local SQLite database with full-text search.",
       points: [
-        "SwiftUI + SwiftData-free SQLite (GRDB) with FTS5 indexes",
-        "Share extension and global shortcut for capture",
-        "Browser tab enumeration via Apple Events (Safari, Chromium family)",
-        "Spotlight (Core Spotlight) donation for system-wide search",
+        "SQLite through GRDB, with FTS5 for search",
+        "A share extension and a global shortcut for saving",
+        "Apple Events to read open tabs in Safari and Chromium browsers",
+        "Core Spotlight, so saved links show up in Spotlight too",
       ],
     },
     fallback: {
@@ -213,10 +213,10 @@ export const APPS: AppSpec[] = [
     repo: { owner, name: "Nudge" },
     category: "Calendar HUD",
     tone: "doppler",
-    tagline: "Original ambient calendar and task HUD for macOS.",
+    tagline: "Meeting and task reminders you can't miss.",
     description:
-      "Nudge connects to Apple Calendar, Google Calendar and Google Tasks to surface calm, unmistakable top-center banners before meetings start and tasks go overdue. It stays in the menu bar, so deadlines stop slipping past without adding another window.",
-    valueProp: "Calm top-center banners for upcoming meetings and overdue tasks, before they slip.",
+      "Nudge shows a banner at the top of your screen before a meeting starts or a task is due, pulled from Google Calendar and Google Tasks. It lives in the menu bar and keeps today's tasks in a small corner panel, so nothing slips by.",
+    valueProp: "A banner at the top of your screen before meetings start and tasks are due.",
     arch: "Universal",
     minMacOS: "macOS 14+",
     license: "MIT",
@@ -224,19 +224,19 @@ export const APPS: AppSpec[] = [
     notarized: false,
     homebrew: "brew install --cask henriqueprodr/tap/nudge",
     capabilities: [
-      { title: "Top-center banners", body: "Reminders appear where your eyes already are, impossible to miss and never modal." },
-      { title: "Apple & Google calendars", body: "Reads Apple Calendar through EventKit and Google Calendar through your own OAuth client." },
-      { title: "Google Tasks panel", body: "A persistent corner panel keeps today's tasks and overdue items visible at a glance." },
-      { title: "Menu-bar native", body: "Lives in the menu bar with no Dock icon and a tiny footprint." },
-      { title: "Your credentials only", body: "The app ships with no OAuth client ID or secret; you import your own Desktop client JSON." },
+      { title: "Banners at the top", body: "Reminders show up where you're already looking. Hard to miss, and they never block what you're doing." },
+      { title: "Google Calendar", body: "Reads your calendar through your own Google OAuth client." },
+      { title: "Google Tasks panel", body: "A small corner panel keeps today's and overdue tasks in view." },
+      { title: "Menu bar only", body: "No Dock icon, no extra window." },
+      { title: "Your own credentials", body: "The app ships without an OAuth client ID or secret. You import your own desktop client JSON." },
     ],
     underTheHood: {
-      summary: "A Swift menu-bar app with an overlay window controller and local OAuth.",
+      summary: "A Swift menu-bar app with overlay windows and a local OAuth sign-in.",
       points: [
-        "SwiftUI + AppKit overlay panels at the status-window level",
-        "EventKit for Apple Calendar; Google Calendar & Tasks REST APIs",
-        "Loopback OAuth 2.0 flow with tokens kept in the macOS Keychain",
-        "Universal binary (arm64 + x86_64), ad-hoc signed",
+        "SwiftUI and AppKit overlay panels above normal windows",
+        "The Google Calendar and Google Tasks REST APIs",
+        "OAuth 2.0 with a loopback redirect, with tokens stored in the Keychain",
+        "Universal binary (arm64 and x86_64), ad-hoc signed",
       ],
     },
     fallback: {
@@ -253,10 +253,10 @@ export const APPS: AppSpec[] = [
     repo: { owner, name: "LivePane" },
     category: "Wallpaper Engine",
     tone: "ice",
-    tagline: "Open-source animated wallpaper engine for macOS.",
+    tagline: "Animated wallpapers for your Mac.",
     description:
-      "LivePane runs fluid ambient projections, cinema loops or generative shaders natively as your desktop wallpaper and screensaver. Multi-display sync and smart pausing on battery or full-screen apps keep it beautiful without costing you performance.",
-    valueProp: "Native animated wallpapers and screensavers, with multi-display sync and smart pausing.",
+      "LivePane plays video loops or live shaders as your wallpaper and screensaver. It can sync one scene across all your displays, and it pauses itself on battery or when a full-screen app covers the desktop, so it doesn't slow anything down.",
+    valueProp: "Video and shader wallpapers that sync across displays and pause when you need the power.",
     arch: "Apple Silicon & Intel",
     minMacOS: "macOS 14+",
     license: "MIT",
@@ -264,20 +264,20 @@ export const APPS: AppSpec[] = [
     notarized: false,
     homebrew: "brew install --cask henriqueprodr/tap/livepane",
     capabilities: [
-      { title: "Video, loops & shaders", body: "Play video loops or live Metal shaders as wallpaper, with seamless looping and no visible seams." },
-      { title: "Wallpaper + screensaver", body: "The same scene can run behind your icons and as your screensaver." },
-      { title: "Multi-display sync", body: "Span one scene across displays or run a different one per screen, frame-synchronised." },
-      { title: "Smart pausing", body: "Pauses automatically on battery, under full-screen apps and when the desktop is fully covered." },
-      { title: "Low overhead", body: "Hardware-decoded video and display-linked rendering keep CPU use near idle." },
+      { title: "Videos and shaders", body: "Use a video loop or a live Metal shader as your wallpaper, looping without a visible cut." },
+      { title: "Wallpaper and screensaver", body: "The same scene can play behind your icons and as your screensaver." },
+      { title: "Multiple displays", body: "Stretch one scene across every screen, or give each screen its own, kept in sync." },
+      { title: "Pauses itself", body: "Stops on battery, behind full-screen apps, and when windows cover the whole desktop." },
+      { title: "Light on resources", body: "Hardware video decoding and rendering tied to the display's refresh keep CPU use low." },
     ],
     underTheHood: {
-      summary: "A desktop-level window per display driven by AVFoundation and Metal.",
+      summary: "One desktop-level window per display, drawn with AVFoundation and Metal.",
       points: [
-        "Desktop-level NSWindow per screen (kCGDesktopWindowLevel) beneath Finder icons",
-        "AVFoundation + VideoToolbox hardware decoding for video loops",
-        "Metal + CADisplayLink renderer for generative shaders",
-        "IOKit power-source and NSWorkspace occlusion signals for smart pausing",
-        "ScreenSaver.framework bundle sharing the same renderer",
+        "An NSWindow per screen at the desktop level, under the Finder icons",
+        "AVFoundation and VideoToolbox for hardware video decoding",
+        "Metal with CADisplayLink for the shaders",
+        "IOKit power-source and window-occlusion signals to decide when to pause",
+        "A ScreenSaver.framework bundle that reuses the same renderer",
       ],
     },
     fallback: {
@@ -289,13 +289,6 @@ export const APPS: AppSpec[] = [
   },
 ];
 
-export const APP_COUNT = APPS.length;
-
 export function getApp(slug: string): AppSpec | undefined {
   return APPS.find((app) => app.slug === slug);
-}
-
-export function appIndex(slug: string): string {
-  const i = APPS.findIndex((app) => app.slug === slug);
-  return String(i + 1).padStart(2, "0");
 }
