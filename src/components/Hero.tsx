@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowDown, FileText } from "lucide-react";
 import { GITHUB_URL, LINKEDIN_URL, RESUME_URL, HERO_LINE, FULL_NAME } from "@/data/profile";
-import BlackHoleCanvas from "./BlackHoleCanvas";
+import MandelbrotBackdrop from "./MandelbrotBackdrop";
 import { ReplayIntroButton, SkipIntro } from "./IntroController";
 import { GitHubMark, LinkedInMark } from "./icons";
 import { PillLink } from "./PillLink";
@@ -11,8 +11,8 @@ const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties
 export default function Hero() {
   return (
     <section id="top" aria-label="Introduction" className="relative isolate h-svh min-h-[620px] overflow-hidden">
-      <BlackHoleCanvas />
-      <div data-veil className="bh-veil pointer-events-none absolute inset-0" aria-hidden="true" />
+      <MandelbrotBackdrop />
+      <div data-veil className="hero-veil pointer-events-none absolute inset-0" aria-hidden="true" />
       <SkipIntro />
 
       <div className="relative z-10 mx-auto flex h-full max-w-landing flex-col justify-end px-5 pb-14 sm:px-8 sm:pb-20 lg:pb-24">

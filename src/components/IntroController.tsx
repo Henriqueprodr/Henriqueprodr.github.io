@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { RotateCcw } from "lucide-react";
-import { EVT_REPLAY, EVT_SKIP, EVT_STATE, type IntroStateDetail } from "./BlackHoleCanvas";
+import { EVT_REPLAY, EVT_SKIP, EVT_STATE, type IntroStateDetail } from "./MandelbrotBackdrop";
 
-/** Bottom-right `[ Skip · ESC ]` pill, visible from 0.0 s while the intro plays. */
+/** Bottom-right "Skip intro" button, visible while the intro plays. */
 export function SkipIntro() {
   const [playing, setPlaying] = useState(false);
 
