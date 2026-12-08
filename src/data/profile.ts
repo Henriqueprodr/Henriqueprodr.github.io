@@ -14,7 +14,7 @@ export const EMAIL = "PLACEHOLDER_EMAIL";
 // public/resume.pdf ships as a one-page stub so this never 404s; replace the file.
 export const RESUME_URL = "/resume.pdf";
 
-export const STATUS_LINE = "BELFAST (NUIN FALL '26) → BOSTON (SPRING '27) · CLASS OF 2030";
+export const HERO_LINE = ["CS + Biology at Northeastern", "Software Developer"];
 
 export function isPlaceholder(value: string): boolean {
   return value.includes("PLACEHOLDER");
