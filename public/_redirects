@@ -1,0 +1,3 @@
+# Cloudflare redirects (GitHub Pages ignores this file).
+/apps/betterdocky /apps/betterdock/ 301
+/apps/betterdocky/ /apps/betterdock/ 301
