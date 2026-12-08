@@ -199,22 +199,3 @@ html[data-intro="play"] [data-veil] {
     transition: none;
   }
 }
-
-/* Static accretion fallback when WebGL2 is unavailable or software-rendered. */
-.bh-fallback {
-  --bh-x: 70%;
-  --bh-y: 40%;
-  background:
-    radial-gradient(circle at var(--bh-x) var(--bh-y), var(--color-void) 0 5.5vmin, transparent 6vmin),
-    radial-gradient(ellipse 34vmin 6vmin at var(--bh-x) var(--bh-y), rgba(255, 240, 200, 0.5), rgba(255, 190, 90, 0.32) 35%, rgba(255, 110, 20, 0.14) 60%, transparent 75%),
-    radial-gradient(circle at var(--bh-x) var(--bh-y), transparent 6vmin, rgba(255, 190, 90, 0.35) 6.6vmin, transparent 9vmin),
-    radial-gradient(circle at var(--bh-x) var(--bh-y), rgba(255, 110, 20, 0.12), transparent 45vmin),
-    var(--color-void);
-}
-
-@media (max-aspect-ratio: 9/10) {
-  .bh-fallback {
-    --bh-x: 50%;
-    --bh-y: 30%;
-  }
-}
