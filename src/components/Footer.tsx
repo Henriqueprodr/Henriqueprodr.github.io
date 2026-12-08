@@ -1,4 +1,4 @@
-import { EMAIL, FULL_NAME, GITHUB_URL, HAS_EMAIL, LINKEDIN_URL, RESUME_URL } from "@/data/profile";
+import { EMAIL, FULL_NAME, GITHUB_URL, HAS_EMAIL, LINKEDIN_URL, RESUME_AVAILABLE, RESUME_URL } from "@/data/profile";
 import { getBuildYear } from "@/lib/github";
 
 const link =
@@ -16,9 +16,15 @@ export default async function Footer() {
           <a className={link} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
-          <a className={link} href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-            Resume
-          </a>
+          {RESUME_AVAILABLE ? (
+            <a className={link} href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+              Resume
+            </a>
+          ) : (
+            <span aria-disabled="true" title="Resume coming soon" className="cursor-not-allowed text-[14px] text-text-muted opacity-60">
+              Resume
+            </span>
+          )}
           {HAS_EMAIL ? (
             <a className={link} href={`mailto:${EMAIL}`}>
               Email

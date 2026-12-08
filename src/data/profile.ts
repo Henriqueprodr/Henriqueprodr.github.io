@@ -14,6 +14,9 @@ export const EMAIL = "PLACEHOLDER_EMAIL";
 // public/resume.pdf ships as a one-page stub so this never 404s; replace the file.
 export const RESUME_URL = "/resume.pdf";
 
+// Greys out every Resume button until a real resume is in place; flip to true then.
+export const RESUME_AVAILABLE = false;
+
 export const HERO_LINE = ["CS + Biology at Northeastern", "Software Developer"];
 
 export function isPlaceholder(value: string): boolean {

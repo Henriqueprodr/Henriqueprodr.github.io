@@ -59,3 +59,26 @@ export function PillLink({
     </a>
   );
 }
+
+/** A greyed-out, non-interactive pill for links that aren't ready yet. */
+export function DisabledPill({
+  children,
+  size = "md",
+  label,
+}: {
+  children: ReactNode;
+  size?: Size;
+  label: string;
+}) {
+  return (
+    <span
+      role="link"
+      aria-disabled="true"
+      aria-label={label}
+      title={label}
+      className={`${base} ${sizes[size]} cursor-not-allowed border border-border-subtle bg-surface text-text-muted opacity-60`}
+    >
+      {children}
+    </span>
+  );
+}

@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 import { ArrowDown, FileText } from "lucide-react";
-import { GITHUB_URL, LINKEDIN_URL, RESUME_URL, HERO_LINE, FULL_NAME } from "@/data/profile";
+import { GITHUB_URL, LINKEDIN_URL, RESUME_AVAILABLE, RESUME_URL, HERO_LINE, FULL_NAME } from "@/data/profile";
 import MandelbrotBackdrop from "./MandelbrotBackdrop";
 import { ReplayIntroButton, SkipIntro } from "./IntroController";
 import { GitHubMark, LinkedInMark } from "./icons";
-import { PillLink } from "./PillLink";
+import { DisabledPill, PillLink } from "./PillLink";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
@@ -58,10 +58,17 @@ export default function Hero() {
               <LinkedInMark />
               LinkedIn
             </PillLink>
-            <PillLink href={RESUME_URL} external size="lg" ariaLabel="Resume PDF (opens in a new tab)">
-              <FileText aria-hidden strokeWidth={1.75} />
-              Resume
-            </PillLink>
+            {RESUME_AVAILABLE ? (
+              <PillLink href={RESUME_URL} external size="lg" ariaLabel="Resume PDF (opens in a new tab)">
+                <FileText aria-hidden strokeWidth={1.75} />
+                Resume
+              </PillLink>
+            ) : (
+              <DisabledPill size="lg" label="Resume coming soon">
+                <FileText aria-hidden strokeWidth={1.75} />
+                Resume
+              </DisabledPill>
+            )}
           </div>
 
           <div data-intro-reveal style={delay(360)} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">

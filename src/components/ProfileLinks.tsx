@@ -1,7 +1,7 @@
 import { FileText } from "lucide-react";
-import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "@/data/profile";
+import { GITHUB_URL, LINKEDIN_URL, RESUME_AVAILABLE, RESUME_URL } from "@/data/profile";
 import { GitHubMark, LinkedInMark } from "./icons";
-import { PillLink } from "./PillLink";
+import { DisabledPill, PillLink } from "./PillLink";
 
 /**
  * GitHub, LinkedIn and Resume buttons. `compact` renders GitHub and LinkedIn
@@ -27,10 +27,17 @@ export function ProfileLinks({
         <LinkedInMark />
         {compact ? null : "LinkedIn"}
       </PillLink>
-      <PillLink href={RESUME_URL} external size={size} ariaLabel="Resume PDF (opens in a new tab)">
-        <FileText aria-hidden strokeWidth={1.75} />
-        Resume
-      </PillLink>
+      {RESUME_AVAILABLE ? (
+        <PillLink href={RESUME_URL} external size={size} ariaLabel="Resume PDF (opens in a new tab)">
+          <FileText aria-hidden strokeWidth={1.75} />
+          Resume
+        </PillLink>
+      ) : (
+        <DisabledPill size={size} label="Resume coming soon">
+          <FileText aria-hidden strokeWidth={1.75} />
+          Resume
+        </DisabledPill>
+      )}
     </div>
   );
 }
