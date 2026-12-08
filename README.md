@@ -1,4 +1,4 @@
-# henriqueprodr.github.io
+# henriquepr.com
 
 Personal site and open-source macOS tools showcase for **Henrique Rodrigues**. The hero background is [ASCII Magic](https://www.ascii-magic.com)'s MIT-licensed "Mandelbrot Zoom" piece in the `dots` look, loaded client-side from ascii-magic.com.
 
@@ -26,7 +26,15 @@ npx tsc --noEmit && npm run lint            # checks
 
 GitHub stars, latest tag, download asset and release notes come from the GitHub API at build time and fall back to the defaults in `apps.ts` when a repo is private, missing or rate-limited.
 
-## Deploy (GitHub Pages)
+## Deploy (Cloudflare)
+
+The live site is **https://henriquepr.com**, served by the Cloudflare Worker `henriquepr` with static assets from the export in `out/`. `wrangler.jsonc` describes it: assets-only, `404.html` for misses, and custom domains for the apex and `www`. A zone redirect rule sends `www` to the apex with a 301, and Always Use HTTPS is on. `public/_headers` sets the CSP, HSTS and the other security headers.
+
+```sh
+GITHUB_PAGES=true npm run build && npx wrangler deploy
+```
+
+## Deploy (GitHub Pages mirror)
 
 `.github/workflows/deploy.yml` builds a static export (`GITHUB_PAGES=true npm run build` → `out/`) on every push to `main`, on demand, and daily (to refresh stars), then publishes it with GitHub Pages. Pages must be set to **Settings → Pages → Source: GitHub Actions**.
 

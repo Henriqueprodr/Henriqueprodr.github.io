@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router) + Tailwind v4 + ASCII Magic mandelbrot-zoom hero. Design tokens and rules live in `DESIGN.md`; follow them exactly.
 
-Repo: `Henriqueprodr/Henriqueprodr.github.io` (public), deployed to GitHub Pages by `.github/workflows/deploy.yml` (`GITHUB_PAGES=true` switches the build to static export).
+Repo: `Henriqueprodr/Henriqueprodr.github.io` (public). Live at https://henriquepr.com on the Cloudflare Worker `henriquepr` (static assets, see `wrangler.jsonc`); `.github/workflows/deploy.yml` also mirrors it to GitHub Pages. `GITHUB_PAGES=true` switches the build to static export.
 
 ## Working rules
 
@@ -17,6 +17,7 @@ Repo: `Henriqueprodr/Henriqueprodr.github.io` (public), deployed to GitHub Pages
 - `npm run build && npm run start -- -p 3000` — production build + local server
 - `npx tsc --noEmit` / `npm run lint` — checks
 - `GITHUB_PAGES=true npm run build` — static export to `out/`
+- `GITHUB_PAGES=true npm run build && npx wrangler deploy` — publish to henriquepr.com
 
 ## ASCII Magic (`<ascii-art>`)
 
