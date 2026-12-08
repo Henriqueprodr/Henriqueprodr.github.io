@@ -42,6 +42,11 @@ export const metadata: Metadata = {
     description: "CS and Biology at Northeastern. Open-source native macOS apps.",
     url: SITE_URL,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: FULL_NAME,
+    description: "CS and Biology at Northeastern. Open-source native macOS apps.",
+  },
 };
 
 export const viewport: Viewport = {
