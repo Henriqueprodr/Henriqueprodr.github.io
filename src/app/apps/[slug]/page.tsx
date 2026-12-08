@@ -49,7 +49,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
         </nav>
 
         <header className="mt-12 flex flex-col items-center text-center">
-          <AppIcon app={app} />
+          <AppIcon app={app} size={80} />
           <div className="mt-5">
             <CategoryPill tone={app.tone}>{app.category}</CategoryPill>
           </div>
