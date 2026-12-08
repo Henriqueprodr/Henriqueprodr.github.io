@@ -15,7 +15,7 @@ function inline(text: string, keyBase: string): ReactNode[] {
     const key = `${keyBase}-${i++}`;
     if (tok.startsWith("`")) {
       out.push(
-        <code key={key} className="rounded-[4px] bg-inset px-1.5 py-0.5 font-mono text-[13px] text-text-primary">
+        <code key={key} className="rounded-control bg-inset px-1.5 py-0.5 font-mono text-[13px] text-text-primary">
           {tok.slice(1, -1)}
         </code>,
       );
