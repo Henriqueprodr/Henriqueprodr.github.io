@@ -321,6 +321,7 @@ void main() {
 
   vec2 d2 = (uv - 0.5) * 2.0;
   float vig = clamp(1.15 - 0.4 * dot(d2, d2), 0.35, 1.0);
-  outColor = vec4(col * vig, 1.0);
+  // Lift true black to the page's void (#06070B) so the canvas melts into it.
+  outColor = vec4(max(col * vig, vec3(6.0, 7.0, 11.0) / 255.0), 1.0);
 }
 `;
