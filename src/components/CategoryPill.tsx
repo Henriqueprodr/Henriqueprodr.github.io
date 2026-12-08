@@ -8,7 +8,7 @@ const tones: Record<Tone, string> = {
 export function CategoryPill({ tone, children }: { tone: Tone; children: React.ReactNode }) {
   return (
     <span
-      className={`inline-flex h-6 items-center rounded-control border bg-surface px-2.5 font-mono text-[13px] leading-none tracking-wide ${tones[tone]}`}
+      className={`inline-flex h-6 items-center rounded-control border bg-surface px-2 text-[13px] leading-none font-medium ${tones[tone]}`}
     >
       {children}
     </span>
