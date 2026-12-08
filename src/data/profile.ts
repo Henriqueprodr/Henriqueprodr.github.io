@@ -11,11 +11,11 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/henrique-rodrigues-6115
 // Hidden from the UI until replaced with a real address.
 export const EMAIL = "PLACEHOLDER_EMAIL";
 
-// public/resume.pdf ships as a one-page stub so this never 404s; replace the file.
+// Built from design/resume/resume.tex by design/resume/build.sh.
 export const RESUME_URL = "/resume.pdf";
 
-// Greys out every Resume button until a real resume is in place; flip to true then.
-export const RESUME_AVAILABLE = false;
+// false greys out every Resume button (for when there's no resume to show).
+export const RESUME_AVAILABLE = true;
 
 export const HERO_LINE = ["CS + Biology at Northeastern", "Software Developer"];
 
