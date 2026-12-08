@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens — see DESIGN.md. Do not add hex values outside this block. */
+@theme {
+  --color-*: initial;
+  --color-void: #06070b;
+  --color-inset: #090b10;
+  --color-surface: #0c0e15;
+  --color-elevated: #131622;
+  --color-border-subtle: #1e2233;
+  --color-border-strong: #323852;
+  --color-text-primary: #f4efe6;
+  --color-text-secondary: #c1c7d8;
+  --color-text-muted: #8c94ac;
+  --color-accent-disk: #ff6e14;
+  --color-accent-amber: #ffbe5a;
+  --color-accent-cream: #fff0c8;
+  --color-accent-doppler: #6ea5ff;
+  --color-accent-ice: #aac8ff;
+  --color-accent-bio: #3fe0b0;
+
+  --radius-card: 8px;
+  --radius-pill: 9999px;
+
+  --container-landing: 1160px;
+  --container-editorial: 780px;
+  --container-stage: 1040px;
+
+  --shadow-specular: inset 0 1px 0 0 rgba(244, 239, 230, 0.06);
+  --shadow-emission: 0 0 28px rgba(255, 110, 20, 0.28);
+
+  --tracking-display: -0.03em;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--color-void);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.1;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: rgba(255, 190, 90, 0.28);
+    color: var(--color-text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-amber);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Geist Mono is always tabular; minimum size 13px is enforced by usage. */
+@utility font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+}
+
+@utility specular {
+  box-shadow: var(--shadow-specular);
+}
+
+/* ---- Intro choreography ------------------------------------------------
+   html[data-intro="play"] is set by a pre-paint inline script only when the
+   intro will actually play (JS on, not seen this session, motion allowed),
+   so the page is never hidden without JavaScript. */
+[data-intro-reveal] {
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+html[data-intro="play"] [data-intro-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+html[data-intro="play"] {
+  overflow: hidden;
+}
+
+[data-veil] {
+  transition: opacity 1350ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+html[data-intro="play"] [data-veil] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-intro-reveal],
+  [data-veil] {
+    transition: none;
+  }
 }
