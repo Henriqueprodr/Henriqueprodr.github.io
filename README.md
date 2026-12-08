@@ -1,9 +1,9 @@
 # henriqueprodr.github.io
 
-Personal site and open-source macOS tools showcase for **Henrique Rodrigues**, built around a native WebGL2 port of an ASCII Schwarzschild black-hole renderer (`"event horizon "` glyphs, Doppler-beamed accretion disk, polar jets, dual-pass bloom).
+Personal site and open-source macOS tools showcase for **Henrique Rodrigues**. The hero background is [ASCII Magic](https://www.ascii-magic.com)'s MIT-licensed "Mandelbrot Zoom" piece in the `dots` look, loaded client-side from ascii-magic.com.
 
 - **Stack:** Next.js 16 (App Router), React 19, strict TypeScript, Tailwind CSS v4 (`@theme` tokens in `src/app/globals.css`), `motion/react`, `lucide-react`.
-- **Graphics:** pure WebGL2 + GLSL ES 3.00. See `src/lib/blackhole-shaders.ts`, `blackhole-engine.ts`, `blackhole-scene.ts` and `timeline.ts`.
+- **Hero:** `src/components/MandelbrotBackdrop.tsx` sizes the `<ascii-art>` element to cover the hero and runs the intro. If the script can't load, the hero stays plain black and the copy still appears.
 - **Design system:** `DESIGN.md`.
 
 ## Develop
@@ -13,8 +13,6 @@ npm install
 npm run build && npm run start -- -p 3000   # production build at http://localhost:3000
 npx tsc --noEmit && npm run lint            # checks
 ```
-
-Append `?webgl` to the URL to bypass the software-renderer guard when testing in headless browsers.
 
 ## Edit content
 

@@ -1,6 +1,6 @@
 # Henrique Rodrigues — portfolio
 
-Next.js 16 (App Router) + Tailwind v4 + native WebGL2 ASCII black hole. Design tokens and rules live in `DESIGN.md`; follow them exactly.
+Next.js 16 (App Router) + Tailwind v4 + ASCII Magic mandelbrot-zoom hero. Design tokens and rules live in `DESIGN.md`; follow them exactly.
 
 Repo: `Henriqueprodr/Henriqueprodr.github.io` (public), deployed to GitHub Pages by `.github/workflows/deploy.yml` (`GITHUB_PAGES=true` switches the build to static export).
 
@@ -17,3 +17,10 @@ Repo: `Henriqueprodr/Henriqueprodr.github.io` (public), deployed to GitHub Pages
 - `npm run build && npm run start -- -p 3000` — production build + local server
 - `npx tsc --noEmit` / `npm run lint` — checks
 - `GITHUB_PAGES=true npm run build` — static export to `out/`
+
+## ASCII Magic (`<ascii-art>`)
+
+- Load `https://www.ascii-magic.com/ascii/ascii.js` once, client-only (it lives in `MandelbrotBackdrop.tsx`).
+- Mount `<ascii-art>` only after `customElements.whenDefined("ascii-art")`, or it starts several render loops.
+- Always close the tag: `<ascii-art …></ascii-art>`, never self-closing in raw HTML.
+- Take piece slugs from `https://www.ascii-magic.com/ascii/index.json`; don't guess them.

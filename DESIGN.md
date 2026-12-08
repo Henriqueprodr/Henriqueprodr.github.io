@@ -1,7 +1,7 @@
 # Design System
 
 ### Aesthetic Direction
-**Astrophysical Telemetry Brutalism (Luminous Scientific FUI)** — Dark-mode-first canonical theme. 90% disciplined darkroom architectural structure (obsidian surfaces, crisp `1px` hairlines, sharp `2px` corners) + 10% physically motivated blackbody accretion amber and Doppler polar-jet blue radiance derived directly from `blackhole_clean.py`.
+**Astrophysical Telemetry Brutalism (Luminous Scientific FUI)** — Dark-mode-first canonical theme. 90% disciplined darkroom architectural structure (obsidian surfaces, crisp `1px` hairlines, sharp `2px` corners) + 10% warm amber and cool blue radiance, the same two colours that run through the Mandelbrot hero's palette.
 
 ### Verified Color Tokens (Tailwind v4 `@theme`)
 Never invent extra hex values, purple gradients, or arbitrary accent colors.
