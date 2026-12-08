@@ -22,3 +22,7 @@ npm-debug.log*
 
 # local verification artifacts
 /.verify/
+
+# build output
+/build
+/coverage
