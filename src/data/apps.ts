@@ -258,7 +258,7 @@ export const APPS: AppSpec[] = [
   },
   {
     slug: "livepane",
-    status: "in-development",
+    status: "released",
     name: "Livepane",
     monogram: "Lp",
     repo: { owner, name: "Livepane" },
