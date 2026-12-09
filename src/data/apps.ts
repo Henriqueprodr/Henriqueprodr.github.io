@@ -47,7 +47,7 @@ const owner = GITHUB_USERNAME;
 export const APPS: AppSpec[] = [
   {
     slug: "betterdock",
-    status: "in-development",
+    status: "released",
     name: "BetterDock",
     monogram: "Bd",
     repo: { owner, name: "BetterDock" },
