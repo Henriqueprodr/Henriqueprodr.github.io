@@ -90,7 +90,7 @@ export const APPS: AppSpec[] = [
   },
   {
     slug: "openderive",
-    status: "in-development",
+    status: "released",
     name: "OpenDerive",
     monogram: "Od",
     repo: { owner, name: "OpenDerive" },
@@ -126,10 +126,10 @@ export const APPS: AppSpec[] = [
       ],
     },
     fallback: {
-      version: "0.1.0",
+      version: "0.1.1",
       stars: 0,
       releaseNotes:
-        "## 0.1.0\n\nFirst public release.\n\n- Step-by-step checking of handwritten algebra and calculus, with hints and a mistake log\n- Offline handwriting reader; optional Claude Code, Codex or API-key connection\n- Graphs, curve fitting, hybrid search, practice exams\n- Import PDF, OneNote and Goodnotes; export LaTeX, PDF, SVG and PNG",
+        "## 0.1.1\n\n- New app icon: Graduate on OpenDerive's green.\n\n## 0.1.0\n\nFirst public release.\n\n- Step-by-step checking of handwritten algebra and calculus, with hints and a mistake log\n- Offline handwriting reader; optional Claude Code, Codex or API-key connection\n- Graphs, curve fitting, hybrid search, practice exams\n- Import PDF, OneNote and Goodnotes; export LaTeX, PDF, SVG and PNG",
     },
   },
   {
