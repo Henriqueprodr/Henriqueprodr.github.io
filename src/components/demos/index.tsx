@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { BetterDockDemo } from "./BetterDock";
 import { IrisDemo } from "./Iris";
+import { LivepaneDemo } from "./Livepane";
 import { OpenDeriveDemo } from "./OpenDerive";
 
 // Animated app demos (built by the portfolio-media skill). One entry per slug;
@@ -8,6 +9,7 @@ import { OpenDeriveDemo } from "./OpenDerive";
 const DEMOS: Record<string, ComponentType> = {
   betterdock: BetterDockDemo,
   iris: IrisDemo,
+  livepane: LivepaneDemo,
   openderive: OpenDeriveDemo,
 };
 
