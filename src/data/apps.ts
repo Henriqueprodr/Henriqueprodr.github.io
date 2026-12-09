@@ -134,7 +134,7 @@ export const APPS: AppSpec[] = [
   },
   {
     slug: "iris",
-    status: "in-development",
+    status: "released",
     name: "Iris",
     monogram: "Ir",
     repo: { owner, name: "iris-assistant" },
