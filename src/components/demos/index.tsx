@@ -1,8 +1,11 @@
 import type { ComponentType } from "react";
+import { OpenDeriveDemo } from "./OpenDerive";
 
 // Animated app demos (built by the portfolio-media skill). One entry per slug;
 // an entry here replaces the app's static schematic in the media stage.
-const DEMOS: Record<string, ComponentType> = {};
+const DEMOS: Record<string, ComponentType> = {
+  openderive: OpenDeriveDemo,
+};
 
 export function hasDemo(slug: string) {
   return slug in DEMOS;
