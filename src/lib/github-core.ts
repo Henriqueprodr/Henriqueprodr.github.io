@@ -59,6 +59,23 @@ async function getJson<T>(url: string): Promise<T | null> {
 }
 
 export function fallbackMeta(app: AppSpec): RepoMeta {
+  const { asset } = app.fallback;
+  if (app.status === "released" && asset) {
+    // Released but the API didn't answer (rate limit, outage): link the known release asset directly.
+    const repoUrl = `https://github.com/${app.repo.owner}/${app.repo.name}`;
+    return {
+      live: true,
+      repoUrl,
+      releasesUrl: `${repoUrl}/releases`,
+      stars: app.fallback.stars,
+      version: `v${app.fallback.version}`,
+      downloadUrl: `${repoUrl}/releases/download/v${app.fallback.version}/${asset}`,
+      assetName: asset,
+      sizeMB: null,
+      releaseNotes: app.fallback.releaseNotes,
+      publishedAt: null,
+    };
+  }
   // Repo isn't public yet: point every GitHub link at the profile instead of a 404.
   return {
     live: false,
@@ -94,6 +111,10 @@ export async function fetchRepoMeta(slug: string): Promise<RepoMeta> {
 
   const releasesUrl = `${repo.html_url}/releases`;
   const release = await getJson<GhRelease>(`${API}/repos/${owner}/${name}/releases/latest`);
+  if (!release) {
+    const fallback = fallbackMeta(app);
+    if (fallback.assetName) return { ...fallback, stars: repo.stargazers_count };
+  }
   const asset = release ? pickAsset(release.assets) : null;
   // A generated body that's only the "Full Changelog" link says less than the written notes.
   const body = release?.body?.trim() ?? "";
