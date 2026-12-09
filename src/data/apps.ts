@@ -13,6 +13,8 @@ export interface Capability {
 export interface AppFallback {
   /** Shown when GitHub has no release (or can't be reached). */
   version: string;
+  /** Released apps: the release's download file, linked directly when the GitHub API can't be reached. */
+  asset?: string;
   stars: number;
   /** Markdown, rendered as the "Latest release" section. */
   releaseNotes: string;
@@ -83,6 +85,7 @@ export const APPS: AppSpec[] = [
     },
     fallback: {
       version: "0.1.0",
+      asset: "BetterDock-0.1.0.zip",
       stars: 0,
       releaseNotes:
         "## 0.1.0: first BetterDock release\n\n- Modes that change the dock's apps and hold notifications, classified on-device\n- Google Calendar and Tasks widgets with reminders\n- New widgets: Notes, World Clock, Quick Timer, Recent Downloads, Git Repo Status, Shortcuts, Quick Links\n- `betterdock` CLI and MCP server\n- Live window previews, start-menu file search, templates",
@@ -127,6 +130,7 @@ export const APPS: AppSpec[] = [
     },
     fallback: {
       version: "0.1.1",
+      asset: "OpenDerive-0.1.1.zip",
       stars: 0,
       releaseNotes:
         "## 0.1.1\n\n- New app icon: Graduate on OpenDerive's green.\n\n## 0.1.0\n\nFirst public release.\n\n- Step-by-step checking of handwritten algebra and calculus, with hints and a mistake log\n- Offline handwriting reader; optional Claude Code, Codex or API-key connection\n- Graphs, curve fitting, hybrid search, practice exams\n- Import PDF, OneNote and Goodnotes; export LaTeX, PDF, SVG and PNG",
@@ -170,6 +174,7 @@ export const APPS: AppSpec[] = [
     },
     fallback: {
       version: "0.1.1",
+      asset: "Iris-0.1.1.zip",
       stars: 0,
       releaseNotes:
         "## 0.1.1\n\n- New app icon: the K4 Companion cursor.\n\n## 0.1.0\n\nFirst public release.\n\n- Screen-aware voice and text chat with a pointing, drawing cursor\n- Dictation into any app\n- Computer control with per-ability switches and approvals\n- Background jobs, projects with APIs, self-updating skills and memory\n- Claude subscription, custom endpoint, Anthropic or OpenAI",
@@ -295,6 +300,7 @@ export const APPS: AppSpec[] = [
     },
     fallback: {
       version: "0.1.0",
+      asset: "Livepane-0.1.0.zip",
       stars: 0,
       releaseNotes:
         "## Livepane 0.1.0\n\nFirst public release.\n\n- 26 live wallpapers in four collections, led by Light & Shadow: sunlight that follows the real sun\n- Live overcast from Open-Meteo, per-display wallpapers and rotation\n- Screen saver and Lock with wallpaper (⌃⌥⌘L)\n- Universal app for Apple silicon and Intel; install with Homebrew",
