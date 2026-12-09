@@ -1,12 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { AppSpec } from "@/data/apps";
+import { Demo, hasDemo } from "../demos";
 import { Schematic } from "../schematics";
 import { WindowChrome } from "./WindowChrome";
 
 /**
- * Drop a real recording or screenshot at public/media/{slug}-preview.mp4 / .png
- * and it replaces the bespoke schematic automatically on the next build.
+ * The stage shows, in order: the app's animated demo (src/components/demos), a file at
+ * public/media/{slug}-preview.mp4 / .png, or the bespoke static schematic.
  */
 function findMedia(slug: string): { kind: "video" | "image"; src: string } | null {
   const dir = path.join(process.cwd(), "public", "media");
@@ -23,7 +24,9 @@ export function MediaStage({ app }: { app: AppSpec }) {
   const media = findMedia(app.slug);
   return (
     <WindowChrome title={app.name}>
-      {media?.kind === "video" ? (
+      {hasDemo(app.slug) ? (
+        <Demo slug={app.slug} />
+      ) : media?.kind === "video" ? (
         <video
           src={media.src}
           className="absolute inset-0 size-full object-cover"
