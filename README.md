@@ -34,8 +34,4 @@ The live site is **https://henriquepr.com**, served by the Cloudflare Worker `he
 GITHUB_PAGES=true npm run build && npx wrangler deploy
 ```
 
-## Deploy (GitHub Pages mirror)
-
-`.github/workflows/deploy.yml` builds a static export (`GITHUB_PAGES=true npm run build` → `out/`) on every push to `main`, on demand, and daily (to refresh stars), then publishes it with GitHub Pages. Pages must be set to **Settings → Pages → Source: GitHub Actions**.
-
-Cache Components (`'use cache'`, `cacheLife`, `cacheTag`) are used for the regular Next.js server build; static export doesn't support them, so the Pages build swaps `src/lib/github.ts` for `src/lib/github.static.ts`.
+Cache Components (`'use cache'`, `cacheLife`, `cacheTag`) are used for the regular Next.js server build; static export doesn't support them, so the export build swaps `src/lib/github.ts` for `src/lib/github.static.ts`.

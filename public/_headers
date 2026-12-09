@@ -1,4 +1,4 @@
-# Cloudflare response headers (GitHub Pages ignores this file).
+# Cloudflare response headers.
 # script-src needs 'unsafe-inline' for Next's inline RSC payload and the pre-paint intro script;
 # ascii-magic.com serves the hero's <ascii-art> runtime; cloudflareinsights.com is Cloudflare Web Analytics.
 /*

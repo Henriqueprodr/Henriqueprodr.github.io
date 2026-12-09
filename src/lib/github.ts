@@ -3,7 +3,7 @@ import { fetchRepoMeta, type RepoMeta } from "./github-core";
 
 export type { RepoMeta };
 
-// Cached server boundaries. The static-export build (GitHub Pages) swaps this
+// Cached server boundaries. The static-export build swaps this
 // module for ./github.static.ts, because Cache Components can't be used with
 // `output: 'export'`.
 

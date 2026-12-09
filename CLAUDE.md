@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router) + Tailwind v4 + ASCII Magic mandelbrot-zoom hero. Design tokens and rules live in `DESIGN.md`; follow them exactly.
 
-Repo: `Henriqueprodr/Henriqueprodr.github.io` (public). Live at https://henriquepr.com on the Cloudflare Worker `henriquepr` (static assets, see `wrangler.jsonc`); `.github/workflows/deploy.yml` also mirrors it to GitHub Pages. `GITHUB_PAGES=true` switches the build to static export.
+Repo: `Henriqueprodr/Henriqueprodr.github.io` (public). Live at https://henriquepr.com on the Cloudflare Worker `henriquepr` (static assets, see `wrangler.jsonc`). `GITHUB_PAGES=true` switches the build to static export.
 
 ## Working rules
 

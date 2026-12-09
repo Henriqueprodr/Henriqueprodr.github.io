@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// GITHUB_PAGES=true produces a fully static export in out/ for GitHub Pages.
+// GITHUB_PAGES=true produces a fully static export in out/ for the Cloudflare Worker's static assets.
 // Cache Components and Partial Prefetching aren't supported with
 // `output: 'export'`, so that build turns them off and swaps the cached
 // GitHub helpers for build-time ones.
