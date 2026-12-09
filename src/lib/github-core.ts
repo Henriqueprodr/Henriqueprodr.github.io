@@ -95,6 +95,9 @@ export async function fetchRepoMeta(slug: string): Promise<RepoMeta> {
   const releasesUrl = `${repo.html_url}/releases`;
   const release = await getJson<GhRelease>(`${API}/repos/${owner}/${name}/releases/latest`);
   const asset = release ? pickAsset(release.assets) : null;
+  // A generated body that's only the "Full Changelog" link says less than the written notes.
+  const body = release?.body?.trim() ?? "";
+  const notes = /^\*\*Full Changelog\*\*: \S+$/.test(body) ? "" : body;
 
   return {
     live: true,
@@ -105,7 +108,7 @@ export async function fetchRepoMeta(slug: string): Promise<RepoMeta> {
     downloadUrl: asset?.browser_download_url ?? (release?.html_url || releasesUrl),
     assetName: asset?.name ?? null,
     sizeMB: asset ? (asset.size / (1024 * 1024)).toFixed(1) : null,
-    releaseNotes: release?.body?.trim() || app.fallback.releaseNotes,
+    releaseNotes: notes || app.fallback.releaseNotes,
     publishedAt: release?.published_at ?? null,
   };
 }
