@@ -14,7 +14,7 @@ const TIMELINE = [
     now: false,
   },
   {
-    when: "Spring 2027 onward",
+    when: "Spring 2027 – 2030",
     where: "Northeastern University, Boston",
     what: "B.S. Computer Science & Biology, Class of 2030",
     now: true,
