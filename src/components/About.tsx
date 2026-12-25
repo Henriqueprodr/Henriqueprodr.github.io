@@ -50,7 +50,7 @@ export default function About() {
             <p>
               So far that&apos;s meant a business intelligence internship at <span className={em}>Zerum IT</span>, a
               Brazilian cybersecurity company that builds software for government, and designing, building and
-              shipping <span className={em}>six native macOS apps</span> on my own.
+              shipping <span className={em}>five native macOS apps</span> on my own.
             </p>
           </div>
 

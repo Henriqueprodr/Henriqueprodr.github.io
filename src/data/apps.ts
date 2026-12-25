@@ -181,47 +181,6 @@ export const APPS: AppSpec[] = [
     },
   },
   {
-    slug: "commonplace",
-    status: "in-development",
-    name: "Commonplace",
-    monogram: "Cp",
-    repo: { owner, name: "Commonplace" },
-    category: "Research Capture",
-    tone: "ice",
-    tagline: "Save your tabs and links so you can close them.",
-    description:
-      "Commonplace saves links and whole windows of research tabs, lets you tag them, and finds any of them as you type. Everything is stored on your Mac, so you can close forty tabs without losing track of any.",
-    valueProp: "Save whole windows of tabs, tag them, and find any link again in seconds.",
-    arch: "Universal",
-    minMacOS: "macOS 14+",
-    license: "MIT",
-    distribution: "GitHub Releases · Homebrew",
-    notarized: false,
-    homebrew: "brew install --cask henriqueprodr/tap/commonplace",
-    capabilities: [
-      { title: "Save a whole window", body: "Save every tab in a window as one named session and reopen it later in one click." },
-      { title: "Tags", body: "Tag links and sessions from the keyboard while you save them." },
-      { title: "Search", body: "Search titles, URLs, tags and your notes as you type." },
-      { title: "No account", body: "Your library is a database on your Mac. No sign-up, no sync server." },
-      { title: "Your browsers", body: "Save from Safari, Chrome or Arc with the share menu or a keyboard shortcut." },
-    ],
-    underTheHood: {
-      summary: "A SwiftUI app on top of a local SQLite database with full-text search.",
-      points: [
-        "SQLite through GRDB, with FTS5 for search",
-        "A share extension and a global shortcut for saving",
-        "Apple Events to read open tabs in Safari and Chromium browsers",
-        "Core Spotlight, so saved links show up in Spotlight too",
-      ],
-    },
-    fallback: {
-      version: "In development",
-      stars: 0,
-      releaseNotes:
-        "## Initial release in progress\n\nThe first public build is being prepared. It focuses on:\n\n- Tab-session capture and restore\n- Tagging and instant full-text search\n- Local-only storage",
-    },
-  },
-  {
     slug: "nudge",
     status: "in-development",
     name: "Nudge",

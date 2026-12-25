@@ -1,3 +1,5 @@
 # Cloudflare redirects.
 /apps/betterdocky /apps/betterdock/ 301
 /apps/betterdocky/ /apps/betterdock/ 301
+/apps/commonplace /apps/ 301
+/apps/commonplace/ /apps/ 301
