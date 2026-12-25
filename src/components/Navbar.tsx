@@ -8,7 +8,7 @@ import { FULL_NAME } from "@/data/profile";
 import { ProfileLinks } from "./ProfileLinks";
 
 const ANCHORS = [
-  { href: "/#apps", label: "Apps" },
+  { href: "/apps", label: "Apps" },
   { href: "/#about", label: "About" },
 ];
 

@@ -31,7 +31,7 @@ export function AppCard({ app, meta }: { app: AppSpec; meta: RepoMeta }) {
       </div>
 
       <div className={dev ? "opacity-55 grayscale" : undefined}>
-        <h3 className="mt-6 text-[26px] text-text-primary">{app.name}</h3>
+        <h2 className="mt-6 text-[26px] text-text-primary">{app.name}</h2>
         <p className="mt-2.5 max-w-[46ch] text-[15px] leading-relaxed text-text-secondary">{app.valueProp}</p>
       </div>
 

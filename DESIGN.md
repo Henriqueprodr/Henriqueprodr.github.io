@@ -22,7 +22,7 @@ Never invent extra hex values, purple gradients, or arbitrary accent colors.
 - `--color-accent-bio: #3FE0B0` — Bioluminescent Mint (strictly ≤1% area: `6px` live status dot or notarized verification badge)
 
 ### Spatial, Elevation & Component Rules
-- **Spacing & Containers:** `4px` base scale (`8 / 16 / 24 / 32 / 48 / 64 / 96 / 128px`). Max width `1160px` on landing page; `780px` editorial column on app detail pages (`1040px` for media stage).
+- **Spacing & Containers:** `4px` base scale (`8 / 16 / 24 / 32 / 48 / 64 / 96 / 128px`). Max width `1160px` on the landing and apps pages; `780px` editorial column on app detail pages (`1040px` for media stage).
 - **Radii:** `2px` everywhere: cards, panels, code blocks, buttons, tags and chips (`--radius-card`, `--radius-control`). Only status dots and window-chrome dots are circular.
 - **Typography roles:** Space Grotesk for headings, Geist for everything else, sentence case. Geist Mono only for genuinely technical values: versions, file sizes, dates, shell commands, key hints.
 - **Elevation:** Stepped surface luminance + `1px` top specular edge (`rgba(244, 239, 230, 0.06)`). No heavy black drop shadows.

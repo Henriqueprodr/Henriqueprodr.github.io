@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { APPS, getApp, isInDevelopment } from "@/data/apps";
+import { BANNER_ALT } from "@/data/profile";
 import { InDevelopmentBadge } from "@/components/AppCard";
 import { getRepoMeta } from "@/lib/github";
 import { CategoryPill } from "@/components/CategoryPill";
@@ -12,8 +13,6 @@ import { GatekeeperNote } from "@/components/app/GatekeeperNote";
 import { AppIcon, MediaStage } from "@/components/app/MediaStage";
 import { ReleaseNotes } from "@/components/app/ReleaseNotes";
 import { Specs } from "@/components/app/Specs";
-
-const BANNER_ALT = "Henrique Rodrigues, CS + Biology at Northeastern, beside the Mandelbrot set in glowing halftone dots";
 
 export function generateStaticParams() {
   return APPS.map((app) => ({ slug: app.slug }));
@@ -47,7 +46,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
       <div className="mx-auto max-w-editorial px-5 pt-10 sm:px-8 sm:pt-14">
         <nav aria-label="Breadcrumb">
           <Link
-            href="/#apps"
+            href="/apps"
             className="group inline-flex items-center gap-1.5 rounded-sm text-[14px] text-text-secondary transition-colors hover:text-accent-amber"
           >
             <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" />

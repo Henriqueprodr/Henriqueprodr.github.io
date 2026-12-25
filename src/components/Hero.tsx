@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { ArrowDown, FileText } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, FileText } from "lucide-react";
 import { GITHUB_URL, LINKEDIN_URL, RESUME_AVAILABLE, RESUME_URL, HERO_LINE, FULL_NAME } from "@/data/profile";
 import MandelbrotBackdrop from "./MandelbrotBackdrop";
 import { ReplayIntroButton, SkipIntro } from "./IntroController";
@@ -72,13 +73,13 @@ export default function Hero() {
           </div>
 
           <div data-intro-reveal style={delay(360)} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a
-              href="#apps"
+            <Link
+              href="/apps"
               className="group inline-flex items-center gap-1.5 rounded-sm text-[15px] text-text-secondary underline decoration-border-strong underline-offset-4 transition-colors hover:text-text-primary hover:decoration-text-primary"
             >
               See the apps
-              <ArrowDown aria-hidden className="size-4 transition-transform group-hover:translate-y-0.5" />
-            </a>
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
             <ReplayIntroButton />
           </div>
         </div>

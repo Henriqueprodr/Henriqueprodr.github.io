@@ -17,6 +17,9 @@ export const RESUME_URL = "/resume.pdf";
 // false greys out every Resume button (for when there's no resume to show).
 export const RESUME_AVAILABLE = true;
 
+// Alt text of the shared link-preview banner (src/app/opengraph-image.png).
+export const BANNER_ALT = "Henrique Rodrigues, CS + Biology at Northeastern, beside the Mandelbrot set in glowing halftone dots";
+
 export const HERO_LINE = ["CS + Biology at Northeastern", "Software Developer"];
 
 export function isPlaceholder(value: string): boolean {
