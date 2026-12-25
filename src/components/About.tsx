@@ -11,13 +11,13 @@ const TIMELINE = [
     when: "Fall 2026",
     where: "Queen's University Belfast",
     what: "NUin program abroad",
-    now: true,
+    now: false,
   },
   {
     when: "Spring 2027 onward",
     where: "Northeastern University, Boston",
     what: "B.S. Computer Science & Biology, Class of 2030",
-    now: false,
+    now: true,
   },
 ];
 
